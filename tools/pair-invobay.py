@@ -135,9 +135,24 @@ def set_entry(key, value):
 
 
 def repoint(text, head, lang):
+    """Line 02's links (the home card and the solutions group) to line 02's address.
+
+    The about page's `products:` entry is left alone: its link is
+    about.products.link, which set_entry writes. Repointing it too would make
+    the two writers undo each other whenever the addresses differ.
+    """
     new = f'link: {js(link_for(lang))}'
-    count = len([m for m in INVOBAY_LINK.finditer(text) if m.group(0) != new])
-    return INVOBAY_LINK.sub(new, text), count
+    count = 0
+
+    def swap(m):
+        nonlocal count
+        line_start = text.rfind("\n", 0, m.start()) + 1
+        if text.startswith("    products:", line_start) or m.group(0) == new:
+            return m.group(0)
+        count += 1
+        return new
+
+    return INVOBAY_LINK.sub(swap, text), count
 
 
 def footer_entry(text, head, lang):
