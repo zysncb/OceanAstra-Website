@@ -88,7 +88,7 @@
             "Invobay — UAE e-invoicing for businesses in the Emirates (built in-house at invobay.com, in development and launching soon): choose a service provider accredited by the Ministry of Finance, get onboarded on EmaraTax, and issue invoices your provider accepts",
             "AI capability added to the systems an industry already runs, without replacing them"
           ],
-          "link": "https://invobay.com",
+          "link": "https://invobay.com/?ref=oceanastra",
           "linkLabel": "Visit invobay.com"
         },
         {
@@ -248,7 +248,7 @@
               "Issue invoices by form, CSV upload or API, with every mandatory field checked before the invoice reaches the provider",
               "Invoices received through the appointed provider collected in the same place"
             ],
-            "link": "https://invobay.com",
+            "link": "https://invobay.com/?ref=oceanastra",
             "linkLabel": "Visit invobay.com"
           },
           {
@@ -374,6 +374,12 @@
       "heading": "Want to know more about us?",
       "body": "We are happy to walk through our background, our current projects and how we would approach yours.",
       "button": "Contact us"
+    },
+    "products": {
+      "heading": "Our products",
+      "text": "Invobay, UAE e-invoicing for businesses: ",
+      "linkLabel": "invobay.com",
+      "link": "https://invobay.com/?ref=oceanastra"
     }
   },
   "support": {
@@ -455,7 +461,13 @@
       "heading": "Our office",
       "note": "Visits are by appointment. Please write or call ahead so we can make sure the right people are available."
     },
-    "note": "We reply to every genuine enquiry, normally within one business day. If you have not heard back within two business days, please resend — occasionally messages are filtered."
+    "note": "We reply to every genuine enquiry, normally within one business day. If you have not heard back within two business days, please resend — occasionally messages are filtered.",
+    "invobay": {
+      "before": "For help with Invobay, write to ",
+      "email": "support@invobay.com",
+      "mailto": "mailto:support@invobay.com",
+      "after": "."
+    }
   },
   "privacy": {
     "title": "Privacy Policy — OceanAstra",
@@ -680,7 +692,9 @@
     "terms": "Terms of Use",
     "rights": "All rights reserved.",
     "licenceLabel": "Trade Licence",
-    "registered": "Registered in Dubai, United Arab Emirates"
+    "registered": "Registered in Dubai, United Arab Emirates",
+    "invobay": "Invobay",
+    "invobayHref": "https://invobay.com/?ref=oceanastra"
   },
   "notFound": {
     "title": "Page not found — OceanAstra",

@@ -88,7 +88,7 @@
             "Invobay —— 面向阿联酋企业的电子发票产品（自研，invobay.com，开发中、即将上线）：选定一家经财政部认证的服务商，在 EmaraTax 完成开户，并开出服务商受理的发票",
             "为行业既有的传统系统提供 AI 增强，而不必推翻重来"
           ],
-          "link": "https://invobay.com",
+          "link": "https://invobay.com/zh/?ref=oceanastra",
           "linkLabel": "访问 invobay.com"
         },
         {
@@ -248,7 +248,7 @@
               "支持表单、CSV 上传与 API 开票，每一个必填字段都在发票送达服务商之前校验完毕",
               "通过所指定服务商收到的发票，也集中在同一处"
             ],
-            "link": "https://invobay.com",
+            "link": "https://invobay.com/zh/?ref=oceanastra",
             "linkLabel": "访问 invobay.com"
           },
           {
@@ -374,6 +374,12 @@
       "heading": "想更深入了解我们？",
       "body": "我们很乐意介绍团队背景、当前在做的项目，以及我们会如何着手您的需求。",
       "button": "联系我们"
+    },
+    "products": {
+      "heading": "我们的产品",
+      "text": "Invobay，面向阿联酋企业的电子发票：",
+      "linkLabel": "invobay.com",
+      "link": "https://invobay.com/zh/?ref=oceanastra"
     }
   },
   "support": {
@@ -455,7 +461,13 @@
       "heading": "办公地点",
       "note": "到访请提前预约。烦请先来信或来电，以便我们安排相关同事在场。"
     },
-    "note": "我们会回复每一封真实的咨询邮件，通常在一个工作日内。如果两个工作日内仍未收到回复，请再发一次——偶尔会有邮件被过滤。"
+    "note": "我们会回复每一封真实的咨询邮件，通常在一个工作日内。如果两个工作日内仍未收到回复，请再发一次——偶尔会有邮件被过滤。",
+    "invobay": {
+      "before": "Invobay 的使用问题，请发邮件到 ",
+      "email": "support@invobay.com",
+      "mailto": "mailto:support@invobay.com",
+      "after": "。"
+    }
   },
   "privacy": {
     "title": "隐私政策 — OceanAstra",
@@ -680,7 +692,9 @@
     "terms": "使用条款",
     "rights": "保留所有权利。",
     "licenceLabel": "商业执照号",
-    "registered": "注册于阿联酋迪拜"
+    "registered": "注册于阿联酋迪拜",
+    "invobay": "Invobay",
+    "invobayHref": "https://invobay.com/zh/?ref=oceanastra"
   },
   "notFound": {
     "title": "页面不存在 — OceanAstra",

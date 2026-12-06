@@ -106,15 +106,18 @@ def switcher_links(header, locale):
 # Answers name invobay.com as plain prose. The page is generated here, so the
 # domain can be a real link without the answer text changing — which matters,
 # because the FAQPage markup below quotes the same answers and Google requires
-# the two to say the same thing.
-LINKS = {"invobay.com": "https://invobay.com"}
+# the two to say the same thing. The link goes to invobay.com in the answer's
+# own language and carries ?ref=oceanastra, like every link to it on this site
+# (tools/pair-invobay.py; the address is content/i18n's home.pillars.items[1].link).
+LINKS = {"invobay.com": {L: json.loads((ROOT / f"content/i18n/{L}.json").read_text(encoding="utf-8"))
+                         ["home"]["pillars"]["items"][1]["link"] for L in LOCALES}}
 
 
-def linkify(escaped):
-    for text, href in LINKS.items():
+def linkify(escaped, locale):
+    for text, hrefs in LINKS.items():
         escaped = escaped.replace(
             text,
-            f'<a href="{href}" target="_blank" rel="noopener" '
+            f'<a href="{H.escape(hrefs[locale], quote=True)}" target="_blank" rel="noopener" '
             f'style="color:#5B6CFF;">{text}</a>')
     return escaped
 
@@ -129,7 +132,7 @@ def body(locale):
         parts.append(f'<span style="{H.escape(GROUP_LABEL, quote=True)}">{H.escape(group["title"])}</span>')
         for question, answer in group["items"]:
             parts.append(f'<h2 style="{H.escape(Q, quote=True)}">{H.escape(question)}</h2>')
-            parts.append(f'<p style="{H.escape(A, quote=True)}">{linkify(H.escape(answer))}</p>')
+            parts.append(f'<p style="{H.escape(A, quote=True)}">{linkify(H.escape(answer), locale)}</p>')
         parts.append("</section>")
     parts.append("</div>")
     return "\n".join(parts)

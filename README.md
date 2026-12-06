@@ -47,6 +47,8 @@ python3 tools/analytics.py <令牌>   # 令牌：grep -o '"token": "[0-9a-f]*"' 
 
 `build-faq.py` 与 `build-lark.py` 重建页面时不带分析脚本，所以 `analytics.py` 必须跑在最后。
 
+改了指向 invobay.com 的文案（`about.products`、`contact.invobay`、`footer.invobay`、`footer.invobayHref`、首页业务线 02 的 `link`）时，先跑 `python3 tools/pair-invobay.py` 和 `python3 tools/prerender.py`，再按上面的顺序跑：这几处在页面模板里，`seo-inject.py` 管不到。见下面「两站互相引导」。
+
 `address.py` 要跑在 `seo-inject.py` 之前：地址在 26 个文件里有 17 种写法（完整一行、JSON-LD 的 `streetAddress`、`/about/` 公司信息表的 `Dubai, UAE` 缩写、`company.json` 的四行 `lines`、FAQ 里的整句话，再加地图链接与经纬度），三语各一套，脚本把它们一次改齐；`seo-inject.py` 随后按新的 `company.json` 重建 JSON-LD 与 `llms.txt`。`FORMS` 里存着每种写法历来的值，重新导出后再跑一次就能把旧地址换掉。
 
 ---
@@ -188,11 +190,30 @@ D-U-N-S 号码到手后填入 `company.json`，并把 `"_placeholders"` 改成 `
 
 ## 两个站点的内容同步
 
-Invobay（[invobay.com](https://invobay.com)，仓库 `zysncb/invobay-website`，Astro 静态站）是本公司的产品，两个站点对同一件事的说法必须一致：
+Invobay（[invobay.com](https://invobay.com)，在 Invobay 自己的私有仓库里（`site/` 目录），Astro 静态站；原来的 `zysncb/invobay-website` 已于 2026-11-19 归档、2026-12-04 删除）是本公司的产品，两个站点对同一件事的说法必须一致：
 
 - **公司事实**（法人名、执照号、发照机关、地址、邮箱）以本仓库 `content/company.json` 为准，逐字一致。
-- **Invobay 的产品说法**以 `invobay-website/src/i18n/en.ts` 为准。
+- **Invobay 的产品说法**以 Invobay 仓库 `site/` 目录的英文文案为准。
+- invobay.com 用到的公司事实（品牌、域名、网址、英文法人名、英文地址、发照机关三语）抄在 Invobay 仓库的 `site/src/data/company.json`，路径与本仓库 `content/company.json` 相同。invobay.com 的检查每次都拿它和本仓库 `main` 上的文件逐字段比对：这里改了其中一项，invobay.com 那边的检查就会失败，直到那边也改过来。只改 invobay.com 不显示的字段不影响它。
 - 任何一边改了这两类内容，另一边同步改。
+
+### 两站互相引导（2026-12-06）
+
+oceanastra.net 讲公司，invobay.com 讲产品，互相引导访客。对外文字按产品负责人 2026-12-06 的决定定稿。
+
+| 位置 | 做什么 | 由谁写 |
+|---|---|---|
+| 首页业务线 02 卡片、解决方案页 Invobay 分组 | 链接指向访客语言的 invobay.com（`/`、`/zh/`、`/ar/`），带 `?ref=oceanastra` | `add-invobay.py` 写入，`pair-invobay.py` 把旧链接改过来 |
+| 关于页「我们的产品」 | 在「Why we exist」下面一行，链接 invobay.com | `pair-invobay.py`，文案在 `about.products` |
+| 联系页 | 三张信箱卡片下面一行：Invobay 的使用问题写信到 support@invobay.com | `pair-invobay.py`，文案在 `contact.invobay` |
+| 首页页脚「Solutions」栏 | 多一项 Invobay，新标签页打开 | `pair-invobay.py`，文案在 `footer.invobay` 与 `footer.invobayHref`；只有首页的页脚有链接栏 |
+| `/faq/`「What is Invobay?」 | 答案里的 invobay.com 是链接，指向该语言的 invobay.com | `build-faq.py` |
+| JSON-LD | `Organization` 多一个 `subOrganization` → `https://invobay.com/#organization`；invobay.com 的 `Organization` 以 `parentOrganization` 指回本站的 `@id`。两边都不用 `sameAs`：它表示两者是同一个组织 | `seo-inject.py` |
+
+- `?ref=oceanastra` 让 invobay.com 在浏览器或扩展去掉来源页时也能数到从这里来的访问。
+- 本站的 `llms.txt` 里 Invobay 的条目不变，只在上线那天随状态一起改（下一条）。
+- **上线那天**：五处「开发中、即将上线」一起改为「available now at invobay.com」（已上线，可在 invobay.com 注册），解决方案页的注改为只说 CarSaas。上线那天另开一个 PR。
+- **重新导出后**：`pair-invobay.py` 跑在 `add-invobay.py` 之后、`prerender.py` 之前，顺序见 `tools/prepare-export.py` 开头。跑两次与跑一次结果相同；`--check` 只报告哪些页面还没改。
 
 ### 产品线现状：Flying 下线，Invobay 并入行业管理方案
 
@@ -294,7 +315,7 @@ curl -I https://oceanastra.net/.well-known/security.txt
 
 **为什么网站上没有电话。** 公司不提供电话支持渠道，所以联系页原本那一栏（含一条电话支持的描述）已整栏移除，办公地点的「来信或来电」也改成只说来信 —— 留着会与实际服务方式矛盾。注意这只是不对外宣传电话渠道：Apple 申请仍需填写可接通的公司电话。
 
-**为什么没有第三方分析和 Cookie 横幅。** 不装分析工具就不需要 Cookie 同意横幅，隐私政策也能写得干净。语言偏好只存在浏览器 localStorage，不回传。
+**为什么没有 Cookie 横幅。** 本段原写于 2026-08-20，当时站上没有任何分析工具。2026-08-25 起每页都有 Cloudflare Web Analytics 的统计脚本（`tools/analytics.py`）：它是第三方脚本，但不写 Cookie、不在设备上存储任何内容、不跨站追踪，所以仍然不需要 Cookie 同意横幅；隐私政策第 10 节照此描述，措辞由 `tools/privacy-cookies.py` 维护。换成会写 Cookie 的工具之前，这一段和隐私政策都要先改。语言选择由页面地址承载，不保存在浏览器里。
 
 **关于合作关系的措辞。** 两种措辞并存，因为两段关系不一样。**Lark** 已签署经销协议，所以业务线 01 用了「Lark 授权经销商 / Authorised Lark reseller」，并说明供应依据的是一份已签署的协议 —— 这正是本节原先留的那个口子（没有书面授权就不用这类表述，有了再升级）。**Amap** 没有对应文件，所以仍停留在「我们代理的平台 / Platforms we work with」。两节末尾都保留商标归属声明。升级后的措辞与任何合作伙伴徽标，发布前仍需按 Lark 自己的品牌规范核对。
 

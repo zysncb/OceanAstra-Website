@@ -46,6 +46,11 @@ EN = L["en"]
 
 SITE = CO["siteUrl"]
 ORG = f"{SITE}/#organization"
+# Invobay's own node on invobay.com, whose Organization names ORG as its
+# parentOrganization (the two sites as a pair, 2026-12-06). Each site
+# writes the other's @id literally; neither uses sameAs, which would say the
+# two are one organisation.
+INVOBAY_ORG = "https://invobay.com/#organization"
 WEB = f"{SITE}/#website"
 
 MARK = "<!-- seo-inject -->"
@@ -127,6 +132,7 @@ def organisation():
             {"@type": "ContactPoint", "contactType": "sales", "email": CO["email"]["general"]},
             {"@type": "ContactPoint", "contactType": "technical support", "email": CO["email"]["support"]},
         ],
+        "subOrganization": {"@id": INVOBAY_ORG},
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Solutions",
