@@ -212,15 +212,30 @@ oceanastra.net 讲公司，invobay.com 讲产品，互相引导访客。对外�
 
 - `?ref=oceanastra` 让 invobay.com 在浏览器或扩展去掉来源页时也能数到从这里来的访问。
 - 本站的 `llms.txt` 里 Invobay 的条目不变，只在上线那天随状态一起改（下一条）。
-- **上线那天**：五处「开发中、即将上线」一起改为「available now at invobay.com」（已上线，可在 invobay.com 注册），解决方案页的注改为只说 CarSaas。上线那天另开一个 PR。
+- **上线那天**：五处「开发中、即将上线」一起改为「available now at invobay.com」（已上线，可在 invobay.com 注册），解决方案页的注去掉「开发中」。上线那天另开一个 PR。
 - **重新导出后**：`pair-invobay.py` 跑在 `add-invobay.py` 之后、`prerender.py` 之前，顺序见 `tools/prepare-export.py` 开头。跑两次与跑一次结果相同；`--check` 只报告哪些页面还没改。
+
+### 产品线现状：CarSaas 下线（2026-12-06）
+
+产品负责人 2026-12-06 决定把 CarSaas 从官网撤下。页面正文、FAQ、`llms.txt`、结构化数据、各页的 description 与 `content/` 都不再提它：
+
+- 首页业务线 02 卡片里它那条 bullet、解决方案页它那一整组、FAQ 的「What is CarSaas?」都已去掉。
+- 列举产品的句子只写 Invobay：首页与解决方案页的 description、关于页讲三条线的那段、解决方案页业务线 02 的注、FAQ 的说明。FAQ「Which industries does OceanAstra serve?」的回答改为不限定行业。
+- 业务线 02 里当初为 CarSaas 写、但没有点它名字的定位句，产品负责人 2026-12-06 决定直接去掉、不换新说法：首页卡片的说明与解决方案页的导语（「AI 职员或 AI 辅助」）、解决方案页「引入方式有两种」那一段、「How the industry systems are delivered」那一整组（含「部署在贵司基础设施」），以及 FAQ 里「AI-native system」与「deployed on our own infrastructure」两问（答案去掉定位句后不剩独立内容，整问去掉）。卡片与这一节保留标题、要点、其余正文、Invobay 的两组和注；说明与导语为空时不画出来。结构化数据里业务线 02 不再带 description，`llms.txt` 里它只列要点。
+
+| 脚本 | 做什么 |
+|---|---|
+| `tools/drop-carsaas.py` | 摘掉首页那条 bullet、解决方案页那一整组，并改写两处同时列出 CarSaas 与 Invobay 的句子（业务线 02 的注、关于页那段）；跑在 `add-invobay.py`、`pair-invobay.py` 之后，`prerender.py` 之前 |
+| `tools/drop-positioning.py` | 清空业务线 02 的说明与导语，去掉「引入方式有两种」那一段与交付方式那一组，并让空的说明与导语不画出来；跑在 `drop-carsaas.py` 之后，`prerender.py` 之前 |
+
+Design Canvas 的源文件里 CarSaas 与这些定位句都还在，所以**重新导出后两个脚本都要再跑一遍**。说明在三种语言里都为空之后，`add-invobay.py` 改按业务线 02 的标题定位每种语言的那张卡和那一节。`drop-flying.py`、`add-invobay.py` 与 `drop-carsaas.py` 里仍写着 CarSaas：它们按导出带回的旧句子查找、替换，这个名字就是匹配用的锚点。站点本身（页面、`content/`、`llms.txt`、`sitemap.xml`）不再出现它。
 
 ### 产品线现状：Flying 下线，Invobay 并入行业管理方案
 
 两处变动（2026-10-18）：
 
 - **Flying 已从全站移除** —— 页面正文、FAQ、`llms.txt`、结构化数据与 `content/` 都不再提它，建筑装饰行业也不再作为「专门构建系统的行业」出现。
-- **Invobay 归入业务线 02「行业管理方案」**，与 CarSaas 并列，不单独成线。全站仍是三条业务线。
+- **Invobay 归入业务线 02「行业管理方案」**，不单独成线。全站仍是三条业务线。
 
 这两件事都已经落到页面正文上，不是只改了 `content/`。页面文案住在导出产物的 DICT 里，所以各有一个可重复执行的脚本：
 
@@ -231,7 +246,7 @@ oceanastra.net 讲公司，invobay.com 讲产品，互相引导访客。对外�
 
 **重新导出后这两个脚本都要再跑一遍**，顺序见 `tools/prepare-export.py` 开头 —— Design Canvas 的源文件里 Flying 还在，而它从没听说过 Invobay。跑完要接着跑 `prerender.py`，否则爬虫读到的静态副本还是旧的。
 
-把 Invobay 放进业务线 02 改变了这条线的性质：CarSaas 是企业自己选择上的行业系统，而阿联酋电子发票是法规要求必须运行的，且 Invobay 本身不含任何 AI。这条线的 summary、lede 和新增的那段话都把这一点说明白了，没有让原本的 AI 叙事顺带把它罩进去。章节末尾那组交付保证也因此改成了明确针对行业系统的标题 —— 其中「AI 职员或 AI 辅助」「部署在贵司基础设施」对 Invobay 并不成立，它是 invobay.com 上的托管产品。
+把 Invobay 放进业务线 02 改变了这条线的性质：阿联酋电子发票不是企业自己选择上的行业系统，而是法规要求必须运行的，且 Invobay 本身不含任何 AI。这条线的 summary、lede 和新增的那段话都把这一点说明白了，没有让原本的 AI 叙事顺带把它罩进去。章节末尾那组交付保证也因此改成了明确针对行业系统的标题 —— 其中「AI 职员或 AI 辅助」「部署在贵司基础设施」对 Invobay 并不成立，它是 invobay.com 上的托管产品。
 
 对外口径（与 invobay.com 一致，发布前经产品负责人确认）：
 
@@ -239,7 +254,7 @@ oceanastra.net 讲公司，invobay.com 讲产品，互相引导访客。对外�
 - Invobay 通过 API 与经认证的服务商对接；服务商由企业自行指定，并由企业与其直接签约。
 - 不利用经由服务商获得的数据去招揽该服务商的客户。
 - 正式上线前不公布任何已合作 ASP 的名称、logo、价格与数据。
-- 产品状态照 CarSaas 的写法标「开发中 / 即将上线」。
+- 产品状态标「开发中 / 即将上线」，上线那天改为「已上线」（见上面「两站互相引导」）。
 
 ### 产品线现状：CorpOS 下线，Lark 升为业务线 01
 
@@ -263,7 +278,7 @@ oceanastra.net 讲公司，invobay.com 讲产品，互相引导访客。对外�
 - OceanAstra 依据**已签署的经销协议**供应 Lark，站点措辞为「Lark 授权经销商 / Authorised Lark reseller」。⚠️ 这个措辞以及任何合作伙伴徽标的使用，**发布前需按 Lark 的品牌规范核对** —— Lark 的合作伙伴计划有自己的层级名称，用词可能要跟着改。
 - 站点说「以迪拉姆报价、凭采购单开票」，**没有**承诺发票含 5% VAT —— 那要等 VAT 登记完成后才能写进去。
 - 站点**没有**承诺任何语言的支持服务。2026-08-21 撤回的三语交付与支持承诺，没有被这条新业务线带回来。
-- 业务线 02 的文案仍在说「AI 职员或 AI 辅助」。那是 CarSaas 的说法，与 CorpOS 无关，故保留未动。
+- 业务线 02 的文案仍在说「AI 职员或 AI 辅助」。那与 CorpOS 无关，故保留未动；它现在是否保留，见「产品线现状：CarSaas 下线」。
 
 ### /lark/ 子站
 

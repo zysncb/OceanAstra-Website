@@ -137,8 +137,11 @@ def organisation():
             "@type": "OfferCatalog",
             "name": "Solutions",
             "itemListElement": [
+                # Line 02 has no summary since 2026-12-06: no description then,
+                # rather than an empty one
                 {"@type": "Offer", "itemOffered": {
-                    "@type": "Service", "name": item["title"], "description": item["summary"],
+                    "@type": "Service", "name": item["title"],
+                    **({"description": item["summary"]} if item["summary"] else {}),
                     "provider": {"@id": ORG},
                 }}
                 for item in EN["home"]["pillars"]["items"]
@@ -330,8 +333,9 @@ def llms_txt():
     for item in h["pillars"]["items"]:
         lines.append(f"### {item['title']}")
         lines.append("")
-        lines.append(item["summary"])
-        lines.append("")
+        if item["summary"]:
+            lines.append(item["summary"])
+            lines.append("")
         for p in item["points"]:
             lines.append(f"- {p}")
         lines.append("")

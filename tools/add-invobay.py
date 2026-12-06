@@ -24,11 +24,13 @@ decision, 2026-10-18. It does change what the line is about — CarSaas is an
 industry system a business chooses, while UAE e-invoicing is one it is
 required to run, and nothing about Invobay is AI. The line's summary, lede and
 an added paragraph say so, rather than letting the AI framing quietly cover a
-product that makes no such claim. For the same reason the delivery guarantees
-at the end of the section are now headed as being about the industry systems:
-they describe how CarSaas is delivered, and several of them — AI teammates, a
-deployment on your own infrastructure — are not true of Invobay, which is a
-hosted product at invobay.com.
+product that makes no such claim.
+
+Since 2026-12-06 the line's summary and lede are empty and the delivery group
+is gone: the sentences written for CarSaas (AI teammates, delivery on your own
+infrastructure) were removed with no replacement, and drop-positioning.py
+removes them from an export. This tool still writes content/i18n's summary and
+lede, now empty, over the export's, and no longer renames the delivery group.
 
 The <head> is not this tool's business — seo-inject.py writes titles,
 descriptions and the JSON-LD offer catalogue out of the same content/i18n
@@ -84,6 +86,10 @@ ANCHORS = {
 }
 
 
+def invobay_group(section):
+    return next(i for i, g in enumerate(section["groups"]) if g.get("link"))
+
+
 def copy_for(lang):
     """The pieces to insert, out of content/i18n."""
     d = I18N[lang]
@@ -92,13 +98,20 @@ def copy_for(lang):
     bullet = next(p for p in pillar["points"] if p.startswith(("Invobay", "إنفوباي")))
     return {
         "bullet": bullet,
+        # The line's own title in this language anchors the edits: its summary
+        # and lede are empty since 2026-12-06, the same in every language.
+        "title": pillar["title"],
+        "sectionTitle": section["title"],
         "link": pillar.get("link"),
         "linkLabel": pillar.get("linkLabel"),
         "summary": pillar["summary"],
         "lede": section["lede"],
-        "para": section["body"][2],
-        "groups": section["groups"][1:3],
-        "delivery": section["groups"][-1]["title"],
+        # The section's last paragraph; the one before it went on 2026-12-06.
+        "para": section["body"][-1],
+        # Invobay's group, the one with a link, and the role boundary after
+        # it. Found by the link rather than by position: CarSaas's group sat
+        # first until it was withdrawn on 2026-12-06 (drop-carsaas.py).
+        "groups": section["groups"][invobay_group(section):invobay_group(section) + 2],
         "footnote": section["note"],
     }
 
@@ -198,24 +211,26 @@ def edit_template(html):
         c = copy_for(lang)
 
         # The bullet goes under CarSaas, in the home page's second pillar.
-        # Anchored on this language's own summary, which sits immediately above
-        # its points: the DICT holds all three languages, and a pattern that
-        # only matched "the first CarSaas bullet" put every language's bullet
-        # into whichever block comes first.
+        # Anchored on this language's own title, above its summary and points:
+        # the DICT holds all three languages, and a pattern that only matched
+        # "the first CarSaas bullet" put every language's bullet into whichever
+        # block comes first. (It was the summary until 2026-12-06, when the
+        # summaries became empty in every language.)
+        card = (r'title: ' + re.escape(js_string(c["title"])) + r',\n          tag: "[^"]*",\n'
+                r'          summary: "[^"]*"')
         if c["bullet"] not in template:
             template, n = re.subn(
-                r'(summary: ' + re.escape(js_string(c["summary"]))
-                + r',\n          points: \[\n            "[^"]*",\n)',
+                r'(' + card + r',\n          points: \[\n            "[^"]*",\n)',
                 lambda m: m.group(1) + f'            {js_string(c["bullet"])},\n',
                 template, count=1)
             inserts += n
 
         # The line's link, appended to its points array in the DICT.
-        if c["link"] and f'link: {js_string(c["link"])}' not in template.split(
-                js_string(c["summary"]))[-1][:600]:
+        here = re.search(card, template)
+        if c["link"] and here and f'link: {js_string(c["link"])}' not in template[here.end():].split(
+                "\n        }")[0]:
             template, n = re.subn(
-                r'(summary: ' + re.escape(js_string(c["summary"]))
-                + r',\n          points: \[\n(?:[^\n]*\n)*?          \])(\n        \})',
+                r'(' + card + r',\n          points: \[\n(?:[^\n]*\n)*?          \])(\n        \})',
                 lambda m: (m.group(1) + f',\n          link: {js_string(c["link"])}'
                            f',\n          linkLabel: {js_string(c["linkLabel"])}'
                            + m.group(2)),
@@ -224,9 +239,10 @@ def edit_template(html):
 
         # The extra paragraph closes the section's own prose.
         if c["para"] not in template:
-            # Anchored on this language's own lede, for the same reason.
+            # Anchored on this language's own section title, for the same reason.
             rx = re.compile(
-                r'(lede: ' + re.escape(js_string(c["lede"])) + r',\n        paras: \[\n)'
+                r'(title: ' + re.escape(js_string(c["sectionTitle"])) + r', tag: "[^"]*",\n'
+                r'        lede: "[^"]*",\n        paras: \[\n)'
                 r'((?:[^\n]*\n)*?)(        \],)')
 
             def add_para(m):
@@ -277,7 +293,7 @@ def main():
             text = 0
             for lang in LANGS:
                 c, a = copy_for(lang), ANCHORS[lang]
-                for key in ("summary", "lede", "footnote", "delivery"):
+                for key in ("summary", "lede", "footnote"):
                     text += html.count(a[key])
                     html = html.replace(a[key], c[key])
                 text += html.count(a["about"][0])
