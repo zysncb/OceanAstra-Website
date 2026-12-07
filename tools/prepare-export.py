@@ -28,6 +28,7 @@ This script is step one. Run the whole chain in order:
 
     python3 tools/prepare-export.py <export-dir>   # this file
     python3 tools/localise.py                      # publish /zh/ and /ar/
+    python3 tools/build-home.py                    # the home, static since 2026-12 (replaces what the export wrote)
     python3 tools/link-faq.py                      # footer link to /faq/
     python3 tools/drop-flying.py                   # withdrawn product the export restores
     python3 tools/add-invobay.py                   # product no export has heard of
@@ -38,6 +39,7 @@ This script is step one. Run the whole chain in order:
     python3 tools/prerender.py                     # static copy for crawlers
     python3 tools/build-faq.py                     # /faq/, from the rendered shell
     python3 tools/build-lark.py                    # /lark/, the same way
+    python3 tools/lang-centre.py                   # language pills centred, all three shapes
     python3 tools/seo-inject.py                    # structured data, cards, llms.txt
     python3 tools/privacy-cookies.py               # cookies paragraph the export restores
     python3 tools/credential-language.py           # language credential the export restores
@@ -54,6 +56,8 @@ localise.py and link-faq.py both edit the template, so they run before
 prerender.py — prerender has to render each locale in its own language, and
 whatever it renders is what crawlers read. build-faq.py runs after prerender
 because it lifts its header and footer out of the rendered privacy page.
+lang-centre.py runs after build-faq.py and build-lark.py so one pass fixes
+the switcher in the template, the prerendered copy and the static links alike.
 
 Two things are deliberately NOT automated: image cropping/compression (a
 judgement call about composition — see README) and anything inside content/.

@@ -53,7 +53,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["", "solutions", "about", "contact", "privacy", "terms"]
+# The home page is no longer a bundle (the December 2026 redesign): tools/build-home.py writes /, /zh/ and /ar/ from
+# content/home.json, and runs after this tool, whose rmtree below removes /zh/ and /ar/ wholesale.
+PAGES = ["solutions", "about", "contact", "privacy", "terms"]
 TARGETS = ["zh", "ar"]
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -206,7 +208,7 @@ def main():
     print("\n  Verifying each locale actually boots in its own language:")
     failures = []
     for locale in TARGETS:
-        heading = rendered_heading(f"http://localhost:4173/{locale}/")
+        heading = rendered_heading(f"http://localhost:4173/{locale}/about/")
         ok = bool(heading and SCRIPT[locale].search(heading))
         print(f"    /{locale}/  {'ok ' if ok else 'FAILED'}  h1: {heading[:46]}")
         if not ok:

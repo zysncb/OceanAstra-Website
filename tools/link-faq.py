@@ -102,6 +102,13 @@ def main():
             rel = f"{page}/index.html" if page else "index.html"
             path = ROOT / (rel if not locale else f"{locale}/{rel}")
             html = path.read_text(encoding="utf-8")
+            label = (locale + "/" if locale else "/") + (page or "")
+            if page == "" and "__bundler/template" not in html:
+                # The home is a static page since the December 2026 redesign: build-home.py writes the FAQ link into its footer
+                linked = 'href="faq/"' in html
+                print(f"  {label:<24} {'static':>7} {'linked' if linked else 'MISSING':>9}")
+                total += linked
+                continue
 
             counts = [0, 0]
 
@@ -115,7 +122,6 @@ def main():
                 return m.group(1) + encoded + m.group(3)
 
             html = TEMPLATE.sub(patch, html, count=1)
-            label = (locale + "/" if locale else "/") + (page or "")
             if counts[1] == 0:
                 print(f"  {label:<24} {'—':>7} {'no slot':>9}")
                 continue

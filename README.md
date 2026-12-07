@@ -1,10 +1,10 @@
 # OceanAstra 官网
 
-三语（英 / 中 / 阿）静态官网，由 Claude Design Canvas 设计并导出。GitHub Pages 直接托管仓库里的 HTML，不跑任何构建。
+三语（英 / 中 / 阿）静态官网。解决方案、关于我们、联系我们、隐私政策、使用条款五页由 Claude Design Canvas 设计并导出；首页自 2026-12 改版起是本仓库生成的静态页（`tools/build-home.py`）。GitHub Pages 直接托管仓库里的 HTML，不跑任何构建。
 
 - 六个页面：首页、解决方案、关于我们、联系我们、隐私政策、使用条款
 - **三种语言各有自己的 URL**：英文在根目录，中文在 `/zh/`，阿文在 `/ar/`。右上角 EN / 中文 / عربي 是跳转到当前页面的对应语种版本，不是只改页面内的文案 —— 语言因此能跟着链接、刷新和书签走。阿文为 RTL 从右至左排版
-- 字体与图片是外部共享文件，六页复用；页面本身 140–225 KB，只有 React 从 unpkg CDN 加载
+- 字体与图片是外部共享文件，六页复用；五个导出页各 140–225 KB，只有 React 从 unpkg CDN 加载；首页约 35 KB，不加载 React
 
 > 站点界面本身有三语，产品也宣称三语界面，但**不再对外承诺三语交付与支持**（2026-08-21 调整）。改文案时注意区分这两件事：产品界面语言是软件能力，支持语言是要配人的服务承诺。
 >
@@ -15,7 +15,8 @@
 ## 目录结构
 
 ```
-index.html  solutions/  about/  contact/  privacy/  terms/   ← 页面（各 140–225 KB）
+index.html                                                   ← 首页，tools/build-home.py 生成的静态页（约 35 KB）
+solutions/  about/  contact/  privacy/  terms/               ← Design Canvas 导出页（各 140–225 KB）
 faq/  lark/                                                  ← 生成的静态页，不走 Design Canvas
 assets/
   fonts/fonts.css       ← 336 条 @font-face，六页共享
@@ -29,25 +30,30 @@ assets/
 content/
   company.json          ← 公司信息事实来源（法人名、执照号、地址、电话、邮箱）
   i18n/{en,zh,ar}.json  ← 三语文案定稿，页面 SEO 元数据取自这里
+  home.json             ← 首页三语正文（tools/build-home.py 读它）
   faq.json              ← /faq/ 三页的问答
   lark.json             ← /lark/ 子站九个页面的文案
 ```
 
 `assets/` 下的文件名是内容哈希，内容一变文件名就变，可以放心让 CDN 长期缓存。
 
-`content/` 是文案与公司信息的事实来源。页面正文不从这里生成（那是 Design Canvas 的事），但 `/faq/` 三页、`llms.txt`、各页 `<head>` 的 SEO 元数据与 JSON-LD 结构化数据都从这里生成 —— 改完 `content/` 要按下面的顺序重跑脚本。原先的静态生成器（`build/`）已随设计改版删除。
+`content/` 是文案与公司信息的事实来源。五个导出页的正文不从这里生成（那是 Design Canvas 的事），但首页三语、`/faq/` 三页、`llms.txt`、各页 `<head>` 的 SEO 元数据与 JSON-LD 结构化数据都从这里生成 —— 改完 `content/` 要按下面的顺序重跑脚本。原先的静态生成器（`build/`）已随设计改版删除。
 
 ```bash
 python3 tools/address.py            # 只在地址变更时跑
+python3 tools/build-home.py
 python3 tools/build-faq.py
 python3 tools/build-lark.py
+python3 tools/lang-centre.py
 python3 tools/seo-inject.py
 python3 tools/analytics.py <令牌>   # 令牌：grep -o '"token": "[0-9a-f]*"' index.html
 ```
 
-`build-faq.py` 与 `build-lark.py` 重建页面时不带分析脚本，所以 `analytics.py` 必须跑在最后。
+`build-home.py`、`build-faq.py` 与 `build-lark.py` 重建页面时不带分析脚本，所以 `analytics.py` 必须跑在最后。
 
-改了指向 invobay.com 的文案（`about.products`、`contact.invobay`、`footer.invobay`、`footer.invobayHref`、首页业务线 02 的 `link`）时，先跑 `python3 tools/pair-invobay.py` 和 `python3 tools/prerender.py`，再按上面的顺序跑：这几处在页面模板里，`seo-inject.py` 管不到。见下面「两站互相引导」。
+`lang-centre.py` 让页眉语言按钮（EN、中文、عربي）的文字在按钮里垂直居中：按钮保持 22px 高，改用 flex 居中，再按实测的字形位置给每种语言一个内边距（عربي 原先偏下 2.75px，EN 偏上约 0.7px，中文偏上 0.5px）。它同时改导出页的模板、预渲染副本和 `/faq/`、`/lark/` 的静态链接；`build-faq.py`、`build-lark.py` 从隐私页抄页眉时会保留它。跑两次与跑一次结果相同，`--check` 只报告还没改的页面。首页由 `build-home.py` 生成，有自己的语言按钮，不归它管。
+
+改了指向 invobay.com 的文案（`about.products`、`contact.invobay`、`footer.invobay`、`footer.invobayHref`、首页业务线 02 的 `link`）时，先跑 `python3 tools/pair-invobay.py` 和 `python3 tools/prerender.py`，再按上面的顺序跑：这几处在页面模板里，`seo-inject.py` 管不到。首页的两处（业务线 02 的 `link` 与页脚的 `invobayHref`）在 `content/home.json` 里，改完跑 `build-home.py` 即可。见下面「两站互相引导」。
 
 `address.py` 要跑在 `seo-inject.py` 之前：地址在 26 个文件里有 17 种写法（完整一行、JSON-LD 的 `streetAddress`、`/about/` 公司信息表的 `Dubai, UAE` 缩写、`company.json` 的四行 `lines`、FAQ 里的整句话，再加地图链接与经纬度），三语各一套，脚本把它们一次改齐；`seo-inject.py` 随后按新的 `company.json` 重建 JSON-LD 与 `llms.txt`。`FORMS` 里存着每种写法历来的值，重新导出后再跑一次就能把旧地址换掉。
 
@@ -55,7 +61,9 @@ python3 tools/analytics.py <令牌>   # 令牌：grep -o '"token": "[0-9a-f]*"' 
 
 ## 改内容
 
-页面是 Design Canvas 的导出产物，**不要直接编辑这六个 HTML** —— 里面是打包后的模板和 base64 资源，手改极易破坏结构（尤其注意任何注入的 `</script>` 会提前截断 `__bundler/template`）。
+**首页**不再从 Design Canvas 导出：改文案改 `content/home.json`，改版式改 `tools/build-home.py`，然后按上面的顺序跑 `build-home.py`、`seo-inject.py`、`analytics.py`。不要直接编辑生成出来的三个首页 HTML。重新导出时，`prepare-export.py` 写出的旧首页会被 `build-home.py` 覆盖（链条顺序见 `tools/prepare-export.py` 开头）；只改导出页的工具（`localise.py`、`lang-urls.py`、`link-faq.py`、`pair-invobay.py`、`prerender.py`）都跳过首页。
+
+其余五页是 Design Canvas 的导出产物，**不要直接编辑这五个 HTML** —— 里面是打包后的模板和 base64 资源，手改极易破坏结构（尤其注意任何注入的 `</script>` 会提前截断 `__bundler/template`）。
 
 正确做法是回到 Design Canvas 改，重新导出，再替换对应文件。导出后需要补三件事，因为导出产物不带这些：
 
@@ -335,5 +343,7 @@ curl -I https://oceanastra.net/.well-known/security.txt
 **关于合作关系的措辞。** 两种措辞并存，因为两段关系不一样。**Lark** 已签署经销协议，所以业务线 01 用了「Lark 授权经销商 / Authorised Lark reseller」，并说明供应依据的是一份已签署的协议 —— 这正是本节原先留的那个口子（没有书面授权就不用这类表述，有了再升级）。**Amap** 没有对应文件，所以仍停留在「我们代理的平台 / Platforms we work with」。两节末尾都保留商标归属声明。升级后的措辞与任何合作伙伴徽标，发布前仍需按 Lark 自己的品牌规范核对。
 
 合作伙伴 logo 直接使用厂商原始文件、未改色：两个标志都是深色字，放在深色卡片上看不见，因此预先合成到浅色底板上（`tools/make-partner-logo.sh`），而不是给别人的商标换颜色。
+
+> 2026-12 首页改版后，首页的合作伙伴区改用深色底板上的反白版（`assets/img/partners/lark-rev.png`、`amap-rev.png`）：由原始文件转成，彩色图形不变，深色文字改成浅色。这就是给别人的商标换了颜色，与上一段的做法不同：发布前要按 Lark 与高德各自的品牌规范核对，或换成厂商提供的官方反白版。浅色底板版本（`lark.png`、`amap.png`）留在仓库里，目前没有页面引用。
 
 **经营范围提示。** 执照登记的两项活动是 *IT Infrastructure* 和 *Computer Systems & Communication Equipment Software Design*，均属软件设计/IT 基建。「行业管理方案」落在这个范围内，但转售第三方软件许可通常对应贸易类活动 —— 这条原本只关系到「集成合作方案」里的代理，现在 Lark 是业务线 01、公司要据此报价开票，它就从一条提示变成了开单之前要先落实的事。请向注册代理（PRO）确认是否需要增补经营活动，并一并确认 VAT 登记：站点现在只说「以迪拉姆报价、凭采购单开票」，要在发票上收 5% VAT 必须先完成登记，登记之后才能把这句话写进文案。

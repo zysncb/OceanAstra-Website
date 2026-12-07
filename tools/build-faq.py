@@ -94,7 +94,8 @@ def switcher_links(header, locale):
             return m.group(0)
         target = next(k for k, v in LABEL.items() if v == label)
         style = (re.search(r'style="([^"]*)"', m.group("attrs")) or [None, ""])[1]
-        style += "; text-decoration: none; display: inline-block;"
+        # lang-centre.py makes the pill a flex box; keep its display if set.
+        style += "; text-decoration: none;" + ("" if "display:" in style else " display: inline-block;")
         current = ' aria-current="true"' if target == locale else ""
         return (f'<a href="{url(target)}" hreflang="{target}" data-lang="{target}"'
                 f'{current} style="{style}">{m.group("inner")}</a>')

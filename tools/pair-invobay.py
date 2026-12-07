@@ -226,6 +226,11 @@ def main():
             label = "/" + "/".join(p for p in (locale, page) if p)
             html = path.read_text(encoding="utf-8")
             m = TEMPLATE.search(html)
+            if not m and page == "" and "invobay.com" in html:
+                # The home is a static page since the December 2026 redesign: build-home.py writes its invobay.com links from
+                # content/home.json, which holds each language's own address
+                print(f"  {label:<22} {'—':>7}   static (build-home)")
+                continue
             if not m:
                 missing.append(label)
                 continue

@@ -61,7 +61,7 @@ FILES = [
     "ar/index.html", "ar/solutions/index.html", "ar/about/index.html",
     "ar/contact/index.html", "ar/privacy/index.html", "ar/terms/index.html",
     "faq/index.html", "zh/faq/index.html", "ar/faq/index.html",
-    "content/company.json", "content/faq.json",
+    "content/company.json", "content/faq.json", "content/home.json",
     "llms.txt", "README.md",
 ]
 

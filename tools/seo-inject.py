@@ -441,18 +441,23 @@ def robots_txt():
 def main():
     print(f"\n  {'locale':<8} {'page':<12}   status")
     print("  " + "-" * 34)
-    n, templated = 0, 0
+    n, templated, static = 0, 0, 0
     for locale in LOCALES:
-        done = 0
+        done, plain = 0, 0
         for slug in PAGES:
             rel = f"{slug}/index.html" if slug else "index.html"
             path = ROOT / (rel if locale == "en" else f"{locale}/{rel}")
+            # The home is a static page since the December 2026 redesign (tools/build-home.py): its served <head> is the one
+            # every crawler reads, so it takes the block there only.
+            is_static = "__bundler/template" not in path.read_text(encoding="utf-8")
             _, in_template = inject(path, locale, slug)
             done += in_template
+            plain += is_static
             n += 1
         templated += done
-        print(f"  {locale:<8} {'(' + str(len(PAGES)) + ' pages)':<12}   ok, {done}/{len(PAGES)} in template")
-    if templated != n:
+        static += plain
+        print(f"  {locale:<8} {'(' + str(len(PAGES)) + ' pages)':<12}   ok, {done}/{len(PAGES)} in template, {plain} static")
+    if templated + static != n:
         sys.exit(f"\n  Only {templated}/{n} templates took the block — a page is shaped "
                  "differently and its rendered head would keep the English canonical.\n")
     size = llms_txt()
