@@ -53,6 +53,8 @@ python3 tools/analytics.py <令牌>   # 令牌：grep -o '"token": "[0-9a-f]*"' 
 
 `lang-centre.py` 让页眉语言按钮（EN、中文、عربي）的文字在按钮里垂直居中：按钮保持 22px 高，改用 flex 居中，再按实测的字形位置给每种语言一个内边距（عربي 原先偏下 2.75px，EN 偏上约 0.7px，中文偏上 0.5px）。它同时改导出页的模板、预渲染副本和 `/faq/`、`/lark/` 的静态链接；`build-faq.py`、`build-lark.py` 从隐私页抄页眉时会保留它。跑两次与跑一次结果相同，`--check` 只报告还没改的页面。首页由 `build-home.py` 生成，有自己的语言按钮，不归它管。
 
+`/faq/` 与 `/lark/` 是静态页，没有页面脚本包，而页面脚本包是按窗口宽度选页眉的（900px 以下是手机页眉）。`prerender.py` 按桌面宽度渲染，所以这两组页面从隐私页抄来的是桌面页眉。`tools/static_header.py`（由 `build-faq.py`、`build-lark.py` 调用）在旁边补上手机页眉：语言按钮后的菜单按钮、页眉下的菜单面板（与桌面导航同样的链接），以及菜单打开或页面下滚 40px 后页眉的深色底，数值都取自页面脚本包。900px 处由 CSS 在两者之间切换，桌面页眉不变。菜单可用 Esc 关闭，宽度到 900px 以上时自动收起。
+
 改了指向 invobay.com 的文案（`about.products`、`contact.invobay`、`footer.invobay`、`footer.invobayHref`、首页业务线 02 的 `link`）时，先跑 `python3 tools/pair-invobay.py` 和 `python3 tools/prerender.py`，再按上面的顺序跑：这几处在页面模板里，`seo-inject.py` 管不到。首页的两处（业务线 02 的 `link` 与页脚的 `invobayHref`）在 `content/home.json` 里，改完跑 `build-home.py` 即可。见下面「两站互相引导」。
 
 `address.py` 要跑在 `seo-inject.py` 之前：地址在 26 个文件里有 17 种写法（完整一行、JSON-LD 的 `streetAddress`、`/about/` 公司信息表的 `Dubai, UAE` 缩写、`company.json` 的四行 `lines`、FAQ 里的整句话，再加地图链接与经纬度），三语各一套，脚本把它们一次改齐；`seo-inject.py` 随后按新的 `company.json` 重建 JSON-LD 与 `llms.txt`。`FORMS` 里存着每种写法历来的值，重新导出后再跑一次就能把旧地址换掉。

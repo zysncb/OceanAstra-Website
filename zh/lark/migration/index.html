@@ -38,6 +38,17 @@
     section > h2:first-of-type { margin-top: 0; }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://oceanastra.net/zh/lark/migration/#webpage","url":"https://oceanastra.net/zh/lark/migration/","name":"从 Microsoft 365 或 Google Workspace 迁移到 Lark — OceanAstra","description":"哪些能迁、哪些迁不干净，以及一个靠谱的排期。OceanAstra 在迪拜承接 Lark 迁移：邮件、文件、通讯录、日历与审批。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://oceanastra.net/#website"},"about":{"@id":"https://oceanastra.net/#organization"},"breadcrumb":{"@id":"https://oceanastra.net/zh/lark/migration/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://oceanastra.net/zh/lark/migration/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oceanastra.net/zh/"},{"@type":"ListItem","position":2,"name":"概览","item":"https://oceanastra.net/zh/lark/"},{"@type":"ListItem","position":3,"name":"迁移","item":"https://oceanastra.net/zh/lark/migration/"}]}]}</script>
+  <style>
+    /* static_header.py: the bundle's header below 900px (its isMobile) */
+    #menu[hidden] { display: none !important; }
+    @media (max-width: 899px) {
+      [data-nav] { display: none !important; }
+      [data-menu] { display: flex !important; }
+    }
+    @media (min-width: 900px) {
+      #menu { display: none !important; }
+    }
+  </style>
 <!-- analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "084a81ba2246487e91d0ad2c8ec91beb"}'></script>
 <!-- /analytics -->
@@ -46,7 +57,7 @@
 
 <div id="dc-root"><div class="sc-host" data-sc-name="Root"><div data-dc-tpl="4" dir="ltr" style="font-family: Archivo, &quot;Noto Sans SC&quot;, &quot;Noto Kufi Arabic&quot;, sans-serif; font-variation-settings: &quot;wdth&quot; 100, &quot;wght&quot; 400; background: rgb(7, 9, 15); color: rgb(242, 242, 240); min-height: 100vh; overflow-x: hidden;">
 
-  <div data-dc-tpl="5" style="position: fixed; top: 0px; left: 0px; right: 0px; z-index: 60; background: transparent; backdrop-filter: blur(0px); border-bottom: 1px solid transparent; transition: background 380ms, border-color 380ms;">
+  <div data-dc-tpl="5" data-bar="" style="position: fixed; top: 0px; left: 0px; right: 0px; z-index: 60; background: transparent; backdrop-filter: blur(0px); border-bottom: 1px solid transparent; transition: background 380ms, border-color 380ms;">
     <div data-dc-tpl="6" style="max-width: 1280px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 48px); height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 28px;">
       <a data-dc-tpl="7" href="/zh/../" dir="ltr" data-oa-brand="" style="display: flex; align-items: center; gap: 9px; color: rgb(242, 242, 240); flex: 0 0 auto;">
         <svg data-dc-tpl="8" width="28" height="28" viewBox="0 0 120 120" fill="none" style="flex: 0 0 auto;">
@@ -60,7 +71,7 @@
         <span data-dc-tpl="16" style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.03em;"><span class="sc-interp">越海星辰</span></span>
       </a>
       
-        <div data-dc-tpl="18" style="display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px);">
+        <div data-dc-tpl="18" data-nav="" style="display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px);">
           
             <a data-dc-tpl="20" href="/zh/../" class="scp0" style="font-size: 14px; color: rgb(154, 163, 184);"><span class="sc-interp">首页</span></a>
           
@@ -82,8 +93,15 @@
             <a href="/ar/lark/migration/" hreflang="ar" data-lang="ar" style="background: transparent; color: rgb(138, 147, 168); border: 0px; cursor: pointer; font-family: &quot;Noto Kufi Arabic&quot;, sans-serif; font-size: 10px; letter-spacing: 0px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 22px; padding: 0px 9px 5.5px; line-height: 1;; text-decoration: none;"><span class="sc-interp">عربي</span></a>
           
         </div>
+        <button type="button" data-menu="" aria-label="菜单" aria-expanded="false" aria-controls="menu" style="display: none; flex-direction: column; gap: 5px; background: none; border: 0px; padding: 8px 2px; cursor: pointer;"><span style="display: block; width: 22px; height: 1.5px; background: rgb(242, 242, 240);"></span><span style="display: block; width: 22px; height: 1.5px; background: rgb(242, 242, 240);"></span></button>
         
       </div>
+    </div>
+    <div id="menu" hidden style="border-top: 1px solid rgb(26, 31, 46); padding: 12px clamp(20px, 4vw, 48px) 26px; display: flex; flex-direction: column; background: rgb(7, 9, 15);">
+      <a href="/zh/../" style="font-size: 19px; color: rgb(242, 242, 240); padding: 15px 0px; border-bottom: 1px solid rgb(18, 23, 46);"><span class="sc-interp">首页</span></a>
+      <a href="/zh/../solutions/" style="font-size: 19px; color: rgb(242, 242, 240); padding: 15px 0px; border-bottom: 1px solid rgb(18, 23, 46);"><span class="sc-interp">解决方案</span></a>
+      <a href="/zh/../about/" style="font-size: 19px; color: rgb(242, 242, 240); padding: 15px 0px; border-bottom: 1px solid rgb(18, 23, 46);"><span class="sc-interp">关于我们</span></a>
+      <a href="/zh/../contact/" style="font-size: 19px; color: rgb(242, 242, 240); padding: 15px 0px; border-bottom: 1px solid rgb(18, 23, 46);"><span class="sc-interp">联系我们</span></a>
     </div>
     
   </div>
@@ -159,5 +177,33 @@
   </div></div></div></div>
 
 
+<script>
+(function () {
+  var bar = document.querySelector("[data-bar]");
+  var btn = document.querySelector("[data-menu]");
+  var panel = document.getElementById("menu");
+  if (!bar || !btn || !panel) return;
+  function paint() {
+    var scrolled = (window.scrollY || 0) > 40;
+    var dark = scrolled || !panel.hidden;
+    bar.style.background = dark ? "rgba(7, 9, 15, 0.9)" : "transparent";
+    bar.style.backdropFilter = bar.style.webkitBackdropFilter = dark ? "blur(16px)" : "blur(0px)";
+    bar.style.borderBottomColor = scrolled ? "rgb(26, 31, 46)" : "transparent";
+  }
+  function set(open) {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    paint();
+  }
+  btn.addEventListener("click", function () { set(panel.hidden); });
+  panel.addEventListener("click", function (ev) { if (ev.target.closest("a")) set(false); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !panel.hidden) { set(false); btn.focus(); }
+  });
+  window.matchMedia("(min-width: 900px)").addEventListener("change", function (m) { if (m.matches) set(false); });
+  window.addEventListener("scroll", paint, { passive: true });
+  paint();
+})();
+</script>
 </body>
 </html>

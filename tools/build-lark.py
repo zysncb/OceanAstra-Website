@@ -39,6 +39,9 @@ be fixed up:
   * the language switcher is buttons that only set client-side state. They
     become real links to the same sub-site page in the other language, so the
     switch survives a click here as it does everywhere else on the site.
+  * the lifted header is the desktop one (prerender.py renders at 1440px), so
+    static_header.py adds the bundle's phone header beside it: the menu button
+    and panel below 900px.
 
 What is deliberately not claimed. The copy promises an invoice in AED against a
 purchase order and says nothing about VAT, which waits on registration; it
@@ -51,6 +54,8 @@ import html as H
 import json
 import re
 from pathlib import Path
+
+import static_header
 
 ROOT = Path(__file__).resolve().parent.parent
 CO = json.loads((ROOT / "content/company.json").read_text(encoding="utf-8"))
@@ -289,9 +294,9 @@ def main():
         header, footer = split(source_page(locale))
         header, footer = absolutise(header, locale), absolutise(footer, locale)
         for page in PAGES:
-            doc = (head(locale, page)
-                   + switcher_links(header, locale, page)
-                   + body(locale, page) + footer + "\n</body>\n</html>\n")
+            doc = static_header.page(head(locale, page)
+                                     + static_header.phone_header(switcher_links(header, locale, page), locale)
+                                     + body(locale, page) + footer + "\n</body>\n</html>\n")
             out = out_path(locale, page)
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(doc, encoding="utf-8")
