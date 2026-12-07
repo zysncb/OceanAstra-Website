@@ -152,7 +152,11 @@ def absolutise(block, locale):
         href = m.group(1)
         if href.startswith(("http://", "https://", "mailto:", "tel:", "#", "/")):
             return m.group(0)
-        return f'href="{base}{re.sub(r"^(\\.\\./)+", "", href)}"'
+        # Outside the f-string: a backslash inside one needs Python 3.12, and the
+        # pattern once escaped the dot twice, so it matched a backslash and left
+        # "/ar/../solutions/", which a browser reads as the English page.
+        rest = re.sub(r"^(?:\.\./)+", "", href)
+        return f'href="{base}{rest}"'
 
     return re.sub(r'href="([^"]*)"', fix, block)
 
@@ -297,6 +301,9 @@ def main():
             doc = static_header.page(head(locale, page)
                                      + static_header.phone_header(switcher_links(header, locale, page), locale)
                                      + body(locale, page) + footer + "\n</body>\n</html>\n")
+            # Every link stays inside its locale: no "/../" left in an href.
+            if re.search(r'href="[^"]*/\.\./', doc):
+                raise SystemExit(f"{locale} {page}: an href still climbs out with /../")
             out = out_path(locale, page)
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(doc, encoding="utf-8")
