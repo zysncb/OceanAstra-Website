@@ -50,6 +50,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["", "solutions", "about", "contact", "privacy", "terms"]
+STATIC_HOME = 'data-lang="/zh/"'
 LOCALES = ["", "zh", "ar"]
 
 TEMPLATE = re.compile(r'(<script type="__bundler/template">)(.*?)(</script>)', re.S)
@@ -109,6 +110,11 @@ def main():
             html = path.read_text(encoding="utf-8")
 
             match = TEMPLATE.search(html)
+            if not match and page == "" and STATIC_HOME in html:
+                # The home is a static page since the December 2026 redesign; its switcher is links already (build-home.py)
+                print(f"  {label:<24} {'static (build-home)':>22}")
+                skipped += 1
+                continue
             if not match:
                 print(f"  {label:<24} {'no __bundler/template':>22}")
                 failed.append(label)

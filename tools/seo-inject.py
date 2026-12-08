@@ -46,6 +46,11 @@ EN = L["en"]
 
 SITE = CO["siteUrl"]
 ORG = f"{SITE}/#organization"
+# Invobay's own node on invobay.com, whose Organization names ORG as its
+# parentOrganization (the two sites as a pair, 2026-12-06). Each site
+# writes the other's @id literally; neither uses sameAs, which would say the
+# two are one organisation.
+INVOBAY_ORG = "https://invobay.com/#organization"
 WEB = f"{SITE}/#website"
 
 MARK = "<!-- seo-inject -->"
@@ -127,12 +132,16 @@ def organisation():
             {"@type": "ContactPoint", "contactType": "sales", "email": CO["email"]["general"]},
             {"@type": "ContactPoint", "contactType": "technical support", "email": CO["email"]["support"]},
         ],
+        "subOrganization": {"@id": INVOBAY_ORG},
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Solutions",
             "itemListElement": [
+                # Line 02 has no summary since 2026-12-06: no description then,
+                # rather than an empty one
                 {"@type": "Offer", "itemOffered": {
-                    "@type": "Service", "name": item["title"], "description": item["summary"],
+                    "@type": "Service", "name": item["title"],
+                    **({"description": item["summary"]} if item["summary"] else {}),
                     "provider": {"@id": ORG},
                 }}
                 for item in EN["home"]["pillars"]["items"]
@@ -324,8 +333,9 @@ def llms_txt():
     for item in h["pillars"]["items"]:
         lines.append(f"### {item['title']}")
         lines.append("")
-        lines.append(item["summary"])
-        lines.append("")
+        if item["summary"]:
+            lines.append(item["summary"])
+            lines.append("")
         for p in item["points"]:
             lines.append(f"- {p}")
         lines.append("")
@@ -431,18 +441,23 @@ def robots_txt():
 def main():
     print(f"\n  {'locale':<8} {'page':<12}   status")
     print("  " + "-" * 34)
-    n, templated = 0, 0
+    n, templated, static = 0, 0, 0
     for locale in LOCALES:
-        done = 0
+        done, plain = 0, 0
         for slug in PAGES:
             rel = f"{slug}/index.html" if slug else "index.html"
             path = ROOT / (rel if locale == "en" else f"{locale}/{rel}")
+            # The home is a static page since the December 2026 redesign (tools/build-home.py): its served <head> is the one
+            # every crawler reads, so it takes the block there only.
+            is_static = "__bundler/template" not in path.read_text(encoding="utf-8")
             _, in_template = inject(path, locale, slug)
             done += in_template
+            plain += is_static
             n += 1
         templated += done
-        print(f"  {locale:<8} {'(' + str(len(PAGES)) + ' pages)':<12}   ok, {done}/{len(PAGES)} in template")
-    if templated != n:
+        static += plain
+        print(f"  {locale:<8} {'(' + str(len(PAGES)) + ' pages)':<12}   ok, {done}/{len(PAGES)} in template, {plain} static")
+    if templated + static != n:
         sys.exit(f"\n  Only {templated}/{n} templates took the block — a page is shaped "
                  "differently and its rendered head would keep the English canonical.\n")
     size = llms_txt()

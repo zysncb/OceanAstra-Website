@@ -2,7 +2,7 @@
   "_comment": "FAQ content, built into /faq/ by tools/build-faq.py. Written for extraction: each answer opens by answering the question, names the entity rather than saying 'we', and states verifiable specifics — an AI answer engine quotes a fragment, not a page. Every factual claim here also appears elsewhere on the site, which Google's structured data policy requires and which keeps the FAQPage markup honest.",
   "en": {
     "title": "Frequently asked questions — OceanAstra",
-    "description": "Answers about OceanAstra Technologies L.L.C: what the company does, where it is registered, how it supplies Lark, what CarSaas and Invobay are, which platforms it works with, and how projects and support run.",
+    "description": "Answers about OceanAstra Technologies L.L.C: what the company does, where it is registered, how it supplies Lark, what Invobay is, which platforms it works with, and how projects and support run.",
     "heading": "Frequently asked questions",
     "lede": "If something here is not answered, write to hello@oceanastra.net — every genuine enquiry gets a reply, normally within one business day.",
     "groups": [
@@ -31,20 +31,12 @@
         "title": "Products",
         "items": [
           [
-            "What is CarSaas?",
-            "CarSaas is OceanAstra's ERP for automotive trading in the Middle East, currently in development. It manages inventory at VIN level across in-transit, in-bond and showroom states, tracks purchase, shipping, customs and landed cost per vehicle, handles multi-currency settlement under UAE VAT requirements, and traces each unit from chassis number to invoice."
-          ],
-          [
             "What is Invobay?",
             "Invobay is OceanAstra's e-invoicing product for businesses in the United Arab Emirates, published at invobay.com and currently in development. It covers the three things UAE e-invoicing asks of a business: appointing a service provider accredited by the Ministry of Finance, getting onboarded on EmaraTax, and issuing invoices in the required format. Invoices can be issued by form, CSV upload or API, and every mandatory field is checked before the invoice reaches the appointed provider."
           ],
           [
             "Is OceanAstra an accredited service provider (ASP)?",
             "No. OceanAstra is not a service provider accredited by the UAE Ministry of Finance, and is not applying to become one. Invobay connects to accredited providers through their APIs; each business appoints its own provider and contracts with it directly. OceanAstra does not use data obtained through a provider to solicit that provider's customers, and Invobay is not affiliated with the Ministry of Finance or the Federal Tax Authority."
-          ],
-          [
-            "How is an AI-native system different from adding AI to an existing ERP?",
-            "An AI-native system treats the operating model of the company as the product, rather than adding a chat box to an existing screen. OceanAstra applies that in two places: the industry systems it builds, where AI is part of how the process runs, and the Lark workspace it deploys, where Lark's own AI — meeting notes, Base automations and AnyCross integrations — is configured around the processes a company actually runs."
           ]
         ]
       },
@@ -61,15 +53,11 @@
           ],
           [
             "Which industries does OceanAstra serve?",
-            "Automotive trading is the industry OceanAstra builds a dedicated system for, through CarSaas. Its AI workplace, e-invoicing and integration work is not specific to an industry."
+            "OceanAstra's AI workplace, e-invoicing and integration work is not specific to an industry."
           ],
           [
             "How does a project with OceanAstra start?",
             "Every engagement runs in four steps: understanding the process as it genuinely runs today, designing the smallest solution that addresses the real constraint, delivering in phases with a defined scope and a fixed acceptance checklist, and supporting with named contacts and agreed response targets."
-          ],
-          [
-            "Can systems be deployed on our own infrastructure?",
-            "Yes. OceanAstra deploys on a client's own infrastructure or on hosting it manages, and data residency is agreed in writing before implementation. All systems ship with documented APIs."
           ],
           [
             "How quickly does OceanAstra respond to support requests?",
@@ -81,7 +69,7 @@
   },
   "zh": {
     "title": "常见问题 — OceanAstra",
-    "description": "关于 OceanAstra Technologies L.L.C 的解答：公司做什么、注册在哪、如何供应 Lark、CarSaas 与 Invobay 分别是什么、与哪些平台合作，以及项目和支持如何开展。",
+    "description": "关于 OceanAstra Technologies L.L.C 的解答：公司做什么、注册在哪、如何供应 Lark、Invobay 是什么、与哪些平台合作，以及项目和支持如何开展。",
     "heading": "常见问题",
     "lede": "如果这里没有回答到您的问题，请来信 hello@oceanastra.net —— 每一封真实的咨询都会得到回复，通常在一个工作日内。",
     "groups": [
@@ -110,20 +98,12 @@
         "title": "产品",
         "items": [
           [
-            "CarSaas 是什么？",
-            "CarSaas 是 OceanAstra 面向中东市场的汽车贸易 ERP，目前处于研发阶段。它以 VIN 为单位管理库存，区分在途、保税与展厅在库状态，按单车核算采购、运输、清关与到岸成本，支持符合阿联酋增值税要求的多币种结算，并实现从车架号到发票的全链路追溯。"
-          ],
-          [
             "Invobay 是什么？",
             "Invobay 是 OceanAstra 面向阿联酋企业的电子发票产品，站点为 invobay.com，目前处于开发阶段。它覆盖阿联酋电子发票对企业提出的三件事：指定一家经财政部认证的服务商、在 EmaraTax 完成开户、并按要求的格式开具发票。开票支持表单、CSV 上传与 API 三种方式，每一个必填字段都在发票送达所指定服务商之前校验完毕。"
           ],
           [
             "OceanAstra 是经认证的服务商（ASP）吗？",
             "不是。OceanAstra 不是经阿联酋财政部认证的服务商，也不申请成为服务商。Invobay 通过服务商的 API 与经认证的服务商对接；服务商由每家企业自行指定，并由企业与其直接签约。OceanAstra 不会利用经由服务商获得的数据去招揽该服务商的客户；Invobay 与阿联酋财政部及联邦税务局均无隶属关系。"
-          ],
-          [
-            "AI 原生的系统，和在现有 ERP 上加装 AI 有什么区别？",
-            "AI 原生系统把公司的运营模型本身当作产品，而不是在既有界面上加一个对话框。OceanAstra 把它用在两处：一是自研的行业系统，AI 是流程运转方式的一部分；二是落地的 Lark 工作区，把 Lark 自带的 AI——会议纪要、Base 自动化、AnyCross 集成——按企业真实的流程配置起来。"
           ]
         ]
       },
@@ -140,15 +120,11 @@
           ],
           [
             "OceanAstra 服务哪些行业？",
-            "汽车贸易是 OceanAstra 专门构建系统的行业，对应的产品是 CarSaas。AI 办公平台、电子发票与集成合作方案则不限定行业。"
+            "OceanAstra 的 AI 办公平台、电子发票与集成合作方案不限定行业。"
           ],
           [
             "与 OceanAstra 的项目通常怎么开始？",
             "每个项目分四个阶段：先理解流程今天实际的运转方式，再设计能解决真实约束的最小方案，然后分阶段交付、每阶段有明确范围和固定验收清单，最后由指定对接人按约定响应时限提供支持。"
-          ],
-          [
-            "系统可以部署在我们自己的基础设施上吗？",
-            "可以。OceanAstra 支持部署在客户自有基础设施上，或采用由我们负责运维的托管方案，数据存放地在实施前以书面形式约定。所有系统均提供完整的 API 文档。"
           ],
           [
             "OceanAstra 的技术支持响应有多快？",
@@ -160,7 +136,7 @@
   },
   "ar": {
     "title": "الأسئلة الشائعة — أوشن أسترا",
-    "description": "إجابات عن أوشن أسترا للتكنولوجيا ذ.م.م: ماذا تعمل الشركة، وأين هي مسجّلة، وكيف تورّد لارك، وما هي كار ساس وإنفوباي، ومع أي المنصات تعمل، وكيف تجري المشاريع والدعم.",
+    "description": "إجابات عن أوشن أسترا للتكنولوجيا ذ.م.م: ماذا تعمل الشركة، وأين هي مسجّلة، وكيف تورّد لارك، وما هو إنفوباي، ومع أي المنصات تعمل، وكيف تجري المشاريع والدعم.",
     "heading": "الأسئلة الشائعة",
     "lede": "إن لم تجد إجابة سؤالك هنا، فراسلنا على hello@oceanastra.net — نردّ على كل استفسار جادّ، عادةً خلال يوم عمل واحد.",
     "groups": [
@@ -189,20 +165,12 @@
         "title": "المنتجات",
         "items": [
           [
-            "ما هو كار ساس؟",
-            "كار ساس نظام تخطيط موارد طوّرته أوشن أسترا لتجارة السيارات في الشرق الأوسط، وهو قيد التطوير حاليًا. يدير المخزون على مستوى رقم الهيكل عبر حالات البضاعة في الطريق وتحت التخليص والمعروضة في الصالة، ويتتبّع الشراء والشحن والجمارك والتكلفة الواصلة لكل مركبة، ويتيح التسوية متعددة العملات وفق متطلبات ضريبة القيمة المضافة في الإمارات، ويتتبّع كل وحدة من رقم الهيكل إلى الفاتورة."
-          ],
-          [
             "ما هو إنفوباي (Invobay)؟",
             "إنفوباي هو منتج أوشن أسترا للفوترة الإلكترونية للشركات في دولة الإمارات العربية المتحدة، وهو منشور على invobay.com وقيد التطوير حاليًا. ويغطّي الأمور الثلاثة التي تطلبها الفوترة الإلكترونية في الإمارات من الشركة: تعيين مزوّد خدمة معتمد من وزارة المالية، والتسجيل على إمارات تاكس، وإصدار الفواتير بالصيغة المطلوبة. ويمكن إصدار الفواتير عبر النموذج أو ملف CSV أو الواجهة البرمجية، ويُفحص كل حقل إلزامي قبل أن تصل الفاتورة إلى المزوّد المعيَّن."
           ],
           [
             "هل أوشن أسترا مزوّد خدمة معتمد (ASP)؟",
             "لا. أوشن أسترا ليست مزوّد خدمة معتمدًا من وزارة المالية في الإمارات، ولا تتقدّم لتكون كذلك. ويتصل إنفوباي بالمزوّدين المعتمدين عبر واجهاتهم البرمجية؛ وكل شركة تعيّن مزوّدها بنفسها وتتعاقد معه مباشرةً. ولا تستخدم أوشن أسترا بيانات حصلت عليها عبر مزوّد لاستقطاب عملاء ذلك المزوّد، ولا يرتبط إنفوباي بوزارة المالية ولا بالهيئة الاتحادية للضرائب."
-          ],
-          [
-            "ما الفرق بين نظام أصيل الذكاء الاصطناعي وإضافة الذكاء الاصطناعي إلى نظام قائم؟",
-            "النظام الأصيل يعامل نموذج تشغيل الشركة نفسه بوصفه المنتج، بدل إضافة نافذة محادثة إلى شاشة قائمة. وتطبّق أوشن أسترا ذلك في موضعين: الأنظمة القطاعية التي تبنيها، حيث يكون الذكاء الاصطناعي جزءًا من طريقة سير العملية؛ وبيئة لارك التي تنفّذها، حيث يُهيَّأ الذكاء الاصطناعي المدمج في لارك — محاضر الاجتماعات والأتمتة في Base والتكاملات عبر AnyCross — على العمليات التي تجري فعلًا في الشركة."
           ]
         ]
       },
@@ -219,15 +187,11 @@
           ],
           [
             "أي القطاعات تخدمها أوشن أسترا؟",
-            "تجارة السيارات هي القطاع الذي تبني له أوشن أسترا نظامًا مخصّصًا، عبر كار ساس. أما أعمالها في بيئة العمل بالذكاء الاصطناعي والفوترة الإلكترونية والتكامل فليست محصورة بقطاع بعينه."
+            "أعمال أوشن أسترا في بيئة العمل بالذكاء الاصطناعي والفوترة الإلكترونية والتكامل ليست محصورة بقطاع بعينه."
           ],
           [
             "كيف يبدأ المشروع مع أوشن أسترا؟",
             "يمرّ كل تعاقد بأربع مراحل: فهم العملية كما تجري اليوم بالفعل، ثم تصميم أصغر حلّ يعالج القيد الحقيقي، ثم التنفيذ على مراحل بنطاق محدّد وقائمة قبول ثابتة، ثم الدعم عبر جهات اتصال معيّنة بالاسم وأزمنة استجابة متفق عليها."
-          ],
-          [
-            "هل يمكن تشغيل الأنظمة على بنيتنا التحتية؟",
-            "نعم. تنشر أوشن أسترا الأنظمة على البنية التحتية الخاصة بالعميل أو ضمن استضافة تديرها، ويُتفق على موقع تخزين البيانات كتابةً قبل التنفيذ. وتأتي جميع الأنظمة بواجهات برمجية موثّقة."
           ],
           [
             "ما سرعة استجابة أوشن أسترا لطلبات الدعم؟",

@@ -1,0 +1,555 @@
+{
+  "_comment": "The home page's copy in en, zh and ar, as the Design Canvas bundle carried it at 3f29531, just before the December 2026 redesign. tools/build-home.py renders /, /zh/ and /ar/ from it. Edit the copy here, then run that tool and the rest of the chain (README).",
+  "en": {
+    "dir": "ltr",
+    "nav": [
+      "Home",
+      "Solutions",
+      "About",
+      "Contact"
+    ],
+    "common": {
+      "contactUs": "Contact us",
+      "menu": "Menu",
+      "viewOnMap": "Open in Google Maps"
+    },
+    "hero": {
+      "eyebrow": "Dubai, United Arab Emirates",
+      "h1": "Bringing AI into every enterprise in the Middle East.",
+      "lede": "OceanAstra is a technology company headquartered in Dubai. We believe technology knows no borders — we bring the world's most advanced productivity to the Middle East, so that every company here has a wider set of choices.",
+      "cta1": "Explore our solutions",
+      "cta2": "Talk to our team",
+      "creds": [
+        [
+          "Registered",
+          "Dubai, United Arab Emirates"
+        ],
+        [
+          "Markets served",
+          "UAE · Wider GCC"
+        ],
+        [
+          "Interface languages",
+          "English · Arabic · Chinese"
+        ]
+      ]
+    },
+    "believe": {
+      "eyebrow": "What we believe",
+      "title": "Vision and philosophy.",
+      "items": [
+        [
+          "Vision · AI in every enterprise in the Middle East",
+          "Whether a company was founded in the age of AI or is a long-established business looking for a way to adapt, it should be able to turn AI into real capability at its own pace — not a demonstration, but something that creates value every day."
+        ],
+        [
+          "Philosophy · Technology without borders",
+          "A wider choice of advanced productivity for more companies. Good technology should not be constrained by geography, language or the size of the company — wherever you are, whichever language you work in, however large your team, it should be within reach."
+        ]
+      ]
+    },
+    "partners": {
+      "eyebrow": "Partners",
+      "title": "Working alongside the best technology companies.",
+      "lede": "We partner with proven technology platforms, bring them to enterprise clients across the region, and take responsibility for every step that follows.",
+      "items": [
+        [
+          "Lark",
+          "A new generation of all-in-one digital workplace: messaging, documents, approvals, calendar and company directory in a single platform. We deliver its deployment and integration across the region."
+        ],
+        [
+          "Amap",
+          "A leading mapping and location services platform: geocoding, routing and fleet visibility. We deliver integration for logistics and field operations."
+        ]
+      ],
+      "note": "Lark and Amap are trademarks of their respective owners. Lark is supplied under a reseller agreement and now has a line of its own — see 01, AI Workplace. The scope of each partnership, and what it covers commercially, is confirmed in writing during commercial discussion.",
+      "cta": "Discuss a partnership"
+    },
+    "about": {
+      "eyebrow": "About us",
+      "title": "About OceanAstra.",
+      "paras": [
+        "OceanAstra Technologies L.L.C is a technology company registered in Dubai, United Arab Emirates, holding a commercial licence issued by the Department of Economy and Tourism, Government of Dubai.",
+        "We provide the AI workplace, industry management solutions and integration partnerships to enterprise clients across the UAE and the wider GCC."
+      ],
+      "cta": "More about us"
+    },
+    "work": {
+      "eyebrow": "What we do",
+      "title": "Three lines of business, one direction.",
+      "lede": "From the platform a company works on, to the systems an industry runs on, to bringing proven technology into the region — all three point at the same thing: AI and advanced productivity genuinely used inside enterprises here.",
+      "lines": [
+        {
+          "title": "AI Workplace",
+          "tag": "Authorised Lark reseller",
+          "summary": "Lark as the company's single workplace — chat, email, documents, approvals and calendar in one platform, with the AI inside it actually put to work. Supplied and supported from Dubai.",
+          "points": [
+            "Lark's own AI actually put to work — meeting notes, an AI teammate that knows your documents and approvals, automation in Base, and real-time translation inside chat and documents",
+            "Lark licences supplied under a signed reseller agreement — quoted and invoiced in AED by a UAE company, through the purchase-order process your finance team already uses",
+            "Tenant setup, migration from the mail and file tools you run today, organisation structure, approval flows and integration with your existing systems"
+          ],
+          "link": "/lark/",
+          "linkLabel": "More on Lark"
+        },
+        {
+          "title": "Industry Management Solutions",
+          "tag": "",
+          "summary": "",
+          "points": [
+            "Invobay — UAE e-invoicing for businesses in the Emirates (built in-house at invobay.com, in development and launching soon): choose a service provider accredited by the Ministry of Finance, get onboarded on EmaraTax, and issue invoices your provider accepts",
+            "AI capability added to the systems an industry already runs, without replacing them"
+          ],
+          "link": "https://invobay.com/?ref=oceanastra",
+          "linkLabel": "Visit invobay.com"
+        },
+        {
+          "title": "Integration Partnerships",
+          "tag": "",
+          "summary": "Bringing proven technology from around the world into the Middle East: selection, integration, localised delivery and long-term support.",
+          "points": [
+            "Amap — mapping and location services for logistics and field operations",
+            "Further platforms assessed case by case; we bring in only what we are prepared to stand behind",
+            "From requirement assessment through tenant setup, migration, training and support"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "How we work",
+      "title": "Four steps, no surprises.",
+      "steps": [
+        [
+          "Understand",
+          "We sit with the people who do the work — not only the people who sign the contract — and map the process as it genuinely runs today, including the spreadsheets nobody admits to."
+        ],
+        [
+          "Design",
+          "We propose the smallest solution that addresses the real constraint, and we say plainly which parts are standard product, which are configuration, which are custom development, and where AI should enter."
+        ],
+        [
+          "Deliver",
+          "Phased rollout with a defined scope, a named delivery lead and a fixed acceptance checklist for every phase. Data migration is treated as part of the project, not an afterthought."
+        ],
+        [
+          "Support",
+          "Named support contacts, agreed response targets and a documented escalation path."
+        ]
+      ]
+    },
+    "contactCards": [
+      [
+        "Enquiries",
+        "Solution enquiries, demonstrations and commercial discussion, plus company and press questions.",
+        "hello@oceanastra.net"
+      ],
+      [
+        "Service support",
+        "For existing clients and users of our software and mobile applications.",
+        "support@oceanastra.net"
+      ],
+      [
+        "Partnerships",
+        "For technology vendors looking to enter the Middle East, and for channel, integration and ecosystem discussions.",
+        "partners@oceanastra.net"
+      ]
+    ],
+    "cta": {
+      "title": "Tell us where you would like to start.",
+      "body": "Whether you want AI inside your organisation or a system that fits your industry, describe the situation and we will tell you honestly which route applies — and if none of them does, we will say that too.",
+      "button": "Contact us"
+    },
+    "footer": {
+      "invobay": "Invobay",
+      "invobayHref": "https://invobay.com/?ref=oceanastra",
+      "faq": "FAQ",
+      "tagline": "Bringing AI into every enterprise in the Middle East.",
+      "registered": "Registered in Dubai, United Arab Emirates",
+      "solutionsHeading": "Solutions",
+      "companyHeading": "Company",
+      "contactHeading": "Contact",
+      "solutions": [
+        "AI Workplace",
+        "Industry Management Solutions",
+        "Integration Partnerships"
+      ],
+      "company": [
+        "About",
+        "Partners",
+        "Contact"
+      ],
+      "address": "3707, Churchill Tower 1, Business Bay, Dubai, United Arab Emirates",
+      "legalLine": "© 2026 OceanAstra Technologies L.L.C. All rights reserved.",
+      "licenceLine": "Trade Licence 1646635",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use"
+    }
+  },
+  "zh": {
+    "dir": "ltr",
+    "nav": [
+      "首页",
+      "解决方案",
+      "关于我们",
+      "联系我们"
+    ],
+    "common": {
+      "contactUs": "联系我们",
+      "menu": "菜单",
+      "viewOnMap": "在 Google 地图上查看"
+    },
+    "hero": {
+      "eyebrow": "阿联酋 迪拜",
+      "h1": "让 AI 融入每一家中东企业。",
+      "lede": "OceanAstra 是一家总部位于迪拜的科技公司。我们相信科技无国界——把全球最先进的生产力带到中东，让每一家企业都拥有更多样的选择。",
+      "cta1": "查看解决方案",
+      "cta2": "与我们的团队沟通",
+      "creds": [
+        [
+          "注册地",
+          "阿联酋迪拜"
+        ],
+        [
+          "服务区域",
+          "阿联酋 · 海湾地区"
+        ],
+        [
+          "界面语言",
+          "英文 · 阿拉伯文 · 中文"
+        ]
+      ]
+    },
+    "believe": {
+      "eyebrow": "我们相信什么",
+      "title": "愿景与理念。",
+      "items": [
+        [
+          "愿景 · 让 AI 融入每一家中东企业",
+          "无论是 AI 时代创办的新公司，还是正在寻找转型路径的传统企业，都应该能以自己的节奏，把 AI 变成组织里真实的生产力——不是一场演示，而是每天都在创造价值。"
+        ],
+        [
+          "理念 · 让全球科技跨越国界",
+          "为更多企业提供更多样的先进生产力选择。好技术不该被地域、语言或企业规模所约束——无论在哪个国家、用哪种语言、公司有多大，都应该用得上。"
+        ]
+      ]
+    },
+    "partners": {
+      "eyebrow": "合作伙伴",
+      "title": "与全球优秀的科技公司同行。",
+      "lede": "我们与经过验证的科技平台建立合作，把它们带到中东的企业客户面前，并负责落地之后的每一步。",
+      "items": [
+        [
+          "Lark",
+          "新一代一体化数字办公平台：即时消息、文档、审批、日历与组织通讯录融为一体。我们提供其在中东地区的落地、集成支持。"
+        ],
+        [
+          "Amap",
+          "领先的地图与位置服务平台：地理编码、路径规划与车队可视化。我们面向物流与外勤场景提供集成与交付。"
+        ]
+      ],
+      "note": "Lark 与 Amap 为其各自权利人的商标。Lark 依据经销协议供应，现已单列为业务线 01「AI 办公平台」。每项合作的具体范围及商务性质在商务洽谈阶段书面确认。",
+      "cta": "洽谈合作"
+    },
+    "about": {
+      "eyebrow": "关于我们",
+      "title": "关于 OceanAstra。",
+      "paras": [
+        "OceanAstra Technologies L.L.C 是一家注册于阿联酋迪拜的科技公司，持有迪拜政府经济与旅游局签发的商业执照。",
+        "我们为阿联酋与海湾地区的企业客户提供 AI 办公平台、行业管理方案与集成合作方案。"
+      ],
+      "cta": "了解更多关于我们"
+    },
+    "work": {
+      "eyebrow": "业务范围",
+      "title": "三条业务线，一个共同方向。",
+      "lede": "从日常办公平台，到行业系统，再到全球科技的本地落地——三条线指向同一件事：让 AI 与先进生产力在中东企业里真正用起来。",
+      "lines": [
+        {
+          "title": "AI 办公平台",
+          "tag": "Lark 授权经销商",
+          "summary": "以 Lark 作为公司统一的办公平台——即时沟通、邮件、文档、审批与日历都在一处，并把平台自带的 AI 真正用起来。由迪拜本地供货与支持。",
+          "points": [
+            "把 Lark 自带的 AI 真正用起来——会议纪要、认得你自己文档与审批的 AI 同事、Base 里的自动化，以及聊天与文档里的实时翻译",
+            "依据已签署的经销协议供应 Lark 席位——由阿联酋本地公司以迪拉姆报价开票，走贵司财务既有的采购单流程",
+            "租户搭建、从现用邮箱与网盘迁移、组织架构、审批流程，以及与既有系统的集成"
+          ],
+          "link": "/zh/lark/",
+          "linkLabel": "查看 Lark 专页"
+        },
+        {
+          "title": "行业管理方案",
+          "tag": "",
+          "summary": "",
+          "points": [
+            "Invobay —— 面向阿联酋企业的电子发票产品（自研，invobay.com，开发中、即将上线）：选定一家经财政部认证的服务商，在 EmaraTax 完成开户，并开出服务商受理的发票",
+            "为行业既有的传统系统提供 AI 增强，而不必推翻重来"
+          ],
+          "link": "https://invobay.com/zh/?ref=oceanastra",
+          "linkLabel": "访问 invobay.com"
+        },
+        {
+          "title": "集成合作方案",
+          "tag": "",
+          "summary": "为全球优质的科技生产力，提供在中东地区的落地方案：选型、集成、本地化交付与长期支持。",
+          "points": [
+            "Amap —— 面向物流与外勤场景的地图与位置服务",
+            "其他平台按个案评估，只引入我们愿意为之负责的",
+            "从需求评估到租户搭建、数据迁移、培训与支持"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "我们怎么做",
+      "title": "四个阶段，没有意外。",
+      "steps": [
+        [
+          "理解",
+          "我们和真正干活的人坐在一起——而不只是和签合同的人——把流程今天实际的运转方式梳理清楚，包括那些没人愿意承认的 Excel 表。"
+        ],
+        [
+          "设计",
+          "我们提出能解决真实约束的最小方案，并明确告诉您哪部分是标准产品、哪部分是配置、哪部分是定制开发，以及 AI 应该从哪里进入。"
+        ],
+        [
+          "交付",
+          "分阶段上线，每个阶段都有明确范围、指定的交付负责人和固定的验收清单。数据迁移被当作项目的一部分来规划，而不是收尾时才想起的事。"
+        ],
+        [
+          "支持",
+          "指定的支持对接人、约定的响应时限和书面的升级路径。"
+        ]
+      ]
+    },
+    "contactCards": [
+      [
+        "咨询",
+        "方案咨询、产品演示与商务洽谈，以及公司与媒体相关问题。",
+        "hello@oceanastra.net"
+      ],
+      [
+        "服务支持",
+        "面向现有客户，以及我们软件与移动应用的使用者。",
+        "support@oceanastra.net"
+      ],
+      [
+        "合作伙伴",
+        "面向希望进入中东市场的科技厂商，以及渠道、集成与生态合作洽谈。",
+        "partners@oceanastra.net"
+      ]
+    ],
+    "cta": {
+      "title": "告诉我们，您想从哪里开始。",
+      "body": "无论是想让 AI 进入组织，还是需要一套贴合行业的系统，先把您的场景描述给我们——我们会坦率地告诉您哪条路径合适，如果都不合适，我们也会直说。",
+      "button": "联系我们"
+    },
+    "footer": {
+      "invobay": "Invobay",
+      "invobayHref": "https://invobay.com/zh/?ref=oceanastra",
+      "faq": "常见问题",
+      "tagline": "让 AI 融入每一家中东企业。",
+      "registered": "注册于阿联酋迪拜",
+      "solutionsHeading": "解决方案",
+      "companyHeading": "公司",
+      "contactHeading": "联系方式",
+      "solutions": [
+        "AI 办公平台",
+        "行业管理方案",
+        "集成合作方案"
+      ],
+      "company": [
+        "关于我们",
+        "合作伙伴",
+        "联系我们"
+      ],
+      "address": "3707, Churchill Tower 1, Business Bay, Dubai, United Arab Emirates",
+      "legalLine": "© 2026 OceanAstra Technologies L.L.C. 保留所有权利。",
+      "licenceLine": "商业执照号 1646635",
+      "privacy": "隐私政策",
+      "terms": "使用条款"
+    }
+  },
+  "ar": {
+    "dir": "rtl",
+    "nav": [
+      "الرئيسية",
+      "الحلول",
+      "من نحن",
+      "اتصل بنا"
+    ],
+    "common": {
+      "contactUs": "اتصل بنا",
+      "menu": "القائمة",
+      "viewOnMap": "افتح في خرائط جوجل"
+    },
+    "hero": {
+      "eyebrow": "دبي، الإمارات العربية المتحدة",
+      "h1": "أن يصبح الذكاء الاصطناعي جزءًا من كل مؤسسة في الشرق الأوسط.",
+      "lede": "أوشن أسترا شركة تقنية مقرّها دبي. نؤمن بأن التقنية لا تعرف حدودًا — نجلب أكثر أدوات الإنتاجية تقدّمًا في العالم إلى الشرق الأوسط، ليصبح أمام كل شركة هنا خيارات أوسع.",
+      "cta1": "استعرض حلولنا",
+      "cta2": "تحدّث إلى فريقنا",
+      "creds": [
+        [
+          "مقر التسجيل",
+          "دبي، الإمارات العربية المتحدة"
+        ],
+        [
+          "الأسواق التي نخدمها",
+          "الإمارات · دول الخليج"
+        ],
+        [
+          "لغات الواجهة",
+          "العربية · الإنجليزية · الصينية"
+        ]
+      ]
+    },
+    "believe": {
+      "eyebrow": "بماذا نؤمن",
+      "title": "الرؤية والفلسفة.",
+      "items": [
+        [
+          "الرؤية · الذكاء الاصطناعي في كل مؤسسة بالشرق الأوسط",
+          "سواء كانت الشركة قد تأسّست في عصر الذكاء الاصطناعي، أو كانت مؤسسة عريقة تبحث عن طريق للتحوّل، فمن حقّها أن تحوّل الذكاء الاصطناعي إلى قدرة حقيقية وفق إيقاعها الخاص — لا عرضًا توضيحيًا، بل شيئًا يصنع قيمة كل يوم."
+        ],
+        [
+          "الفلسفة · تقنية بلا حدود",
+          "خيارات أوسع من الإنتاجية المتقدّمة لعدد أكبر من الشركات. فالتقنية الجيدة لا ينبغي أن تقيّدها الجغرافيا أو اللغة أو حجم الشركة — أينما كنت، وبأي لغة تعمل، ومهما كان حجم فريقك، ينبغي أن تكون في متناولك."
+        ]
+      ]
+    },
+    "partners": {
+      "eyebrow": "الشركاء",
+      "title": "نعمل إلى جانب أفضل شركات التقنية.",
+      "lede": "نقيم شراكات مع منصات تقنية مثبتة، ونقدّمها لعملائنا من المؤسسات في المنطقة، ونتحمّل مسؤولية كل خطوة تليها.",
+      "items": [
+        [
+          "لارك (Lark)",
+          "جيل جديد من بيئة العمل بالذكاء الاصطناعي المتكاملة: المراسلة والمستندات والاعتمادات والتقويم ودليل الشركة في منصة واحدة. ونتولّى نشرها وتكاملها في المنطقة."
+        ],
+        [
+          "أماب (Amap)",
+          "منصة رائدة للخرائط وخدمات المواقع: الترميز الجغرافي وتخطيط المسارات ومتابعة الأساطيل. ونقدّم التكامل والتنفيذ للعمليات اللوجستية والميدانية."
+        ]
+      ],
+      "note": "لارك وأماب علامتان تجاريتان تعودان لمالكيهما. تُورَّد لارك بموجب اتفاقية إعادة بيع ولها اليوم خطّ مستقلّ — انظر ٠١، بيئة العمل بالذكاء الاصطناعي. ويُؤكَّد نطاق كل شراكة وطبيعتها التجارية كتابةً خلال المرحلة التجارية.",
+      "cta": "لمناقشة شراكة"
+    },
+    "about": {
+      "eyebrow": "من نحن",
+      "title": "عن أوشن أسترا.",
+      "paras": [
+        "أوشن أسترا للتكنولوجيا ذ.م.م شركة تقنية مسجّلة في دبي بدولة الإمارات العربية المتحدة، وتحمل رخصة تجارية صادرة عن دائرة الاقتصاد والسياحة بحكومة دبي.",
+        "نقدّم بيئة العمل بالذكاء الاصطناعي، وحلول الإدارة القطاعية، وحلول التكامل والشراكات، لعملائنا من المؤسسات في الإمارات ودول الخليج."
+      ],
+      "cta": "المزيد عنّا"
+    },
+    "work": {
+      "eyebrow": "نطاق أعمالنا",
+      "title": "ثلاثة خطوط أعمال، واتجاه واحد.",
+      "lede": "من المنصّة التي تعمل عليها الشركة، إلى الأنظمة التي يقوم عليها القطاع، إلى إحضار التقنيات المثبتة إلى المنطقة — تشير الخطوط الثلاثة إلى الغاية نفسها: ذكاء اصطناعي وإنتاجية متقدّمة يُستخدمان فعلًا داخل مؤسسات المنطقة.",
+      "lines": [
+        {
+          "title": "بيئة العمل بالذكاء الاصطناعي",
+          "tag": "موزّع معتمد لمنصّة لارك",
+          "summary": "لارك بوصفها بيئة العمل الموحّدة للشركة — المراسلة والبريد والمستندات والموافقات والتقويم في منصّة واحدة، مع تشغيل فعليّ للذكاء الاصطناعي المدمج فيها. تُورَّد وتُدعَم من دبي.",
+          "points": [
+            "تشغيل فعليّ للذكاء الاصطناعي المدمج في لارك — محاضر الاجتماعات، وزميل رقمي يعرف مستنداتكم وموافقاتكم، والأتمتة في Base، والترجمة الفورية في المحادثات والمستندات",
+            "تراخيص لارك تُورَّد بموجب اتفاقية إعادة بيع موقّعة — بعرض سعر وفاتورة بالدرهم من شركة إماراتية، وعبر دورة أمر الشراء التي تعمل بها إدارتكم المالية",
+            "تهيئة المستأجر، والترحيل من أدوات البريد والملفات الحالية، والهيكل التنظيمي، ومسارات الموافقات، والتكامل مع أنظمتكم القائمة"
+          ],
+          "link": "/ar/lark/",
+          "linkLabel": "صفحة لارك"
+        },
+        {
+          "title": "حلول الإدارة القطاعية",
+          "tag": "",
+          "summary": "",
+          "points": [
+            "إنفوباي (Invobay) — الفوترة الإلكترونية للشركات في الإمارات (من تطويرنا، على invobay.com، قيد التطوير وسيُطلق قريبًا): اختيار مزوّد خدمة معتمد من وزارة المالية، والتسجيل على إمارات تاكس، وإصدار فواتير يقبلها مزوّدك",
+            "قدرات ذكاء اصطناعي تُضاف إلى الأنظمة القائمة في القطاع، دون الاستغناء عنها"
+          ],
+          "link": "https://invobay.com/ar/?ref=oceanastra",
+          "linkLabel": "زيارة invobay.com"
+        },
+        {
+          "title": "حلول التكامل والشراكات",
+          "tag": "",
+          "summary": "نجلب التقنيات المثبتة من مختلف أنحاء العالم إلى الشرق الأوسط: الاختيار، والتكامل، والتنفيذ الموطَّن، والدعم طويل الأمد.",
+          "points": [
+            "أماب — خدمات الخرائط وتحديد المواقع للعمليات اللوجستية والميدانية",
+            "منصّات أخرى تُقيَّم حالة بحالة؛ لا نُدخل إلا ما نحن مستعدّون لتحمّل مسؤوليته",
+            "من تقييم المتطلبات إلى تهيئة المستأجر وترحيل البيانات والتدريب والدعم"
+          ]
+        }
+      ]
+    },
+    "how": {
+      "eyebrow": "كيف نعمل",
+      "title": "أربع مراحل، بلا مفاجآت.",
+      "steps": [
+        [
+          "الفهم",
+          "نجلس مع من ينفّذون العمل فعليًا — لا مع من يوقّعون العقد فحسب — ونرسم العملية كما تجري اليوم بالفعل، بما في ذلك جداول البيانات التي لا يعترف بها أحد."
+        ],
+        [
+          "التصميم",
+          "نقترح أصغر حلّ يعالج القيد الحقيقي، ونوضّح بصراحة أي جزء منه منتج جاهز، وأيّه إعدادات، وأيّه تطوير مخصّص، ومن أين ينبغي أن يدخل الذكاء الاصطناعي."
+        ],
+        [
+          "التنفيذ",
+          "إطلاق على مراحل بنطاق محدّد، ومسؤول تنفيذ معيّن بالاسم، وقائمة قبول ثابتة لكل مرحلة. ونتعامل مع ترحيل البيانات كجزء أصيل من المشروع، لا كأمر يُؤجَّل إلى النهاية."
+        ],
+        [
+          "الدعم",
+          "جهات اتصال معيّنة بالاسم، وأزمنة استجابة متفق عليها، ومسار تصعيد موثّق."
+        ]
+      ]
+    },
+    "contactCards": [
+      [
+        "الاستفسارات",
+        "الاستفسار عن الحلول والعروض التوضيحية والنقاش التجاري، إضافةً إلى استفسارات الشركة والإعلام.",
+        "hello@oceanastra.net"
+      ],
+      [
+        "دعم الخدمة",
+        "لعملائنا الحاليين ولمستخدمي برمجياتنا وتطبيقاتنا للهاتف.",
+        "support@oceanastra.net"
+      ],
+      [
+        "الشراكات",
+        "لشركات التقنية الراغبة في دخول سوق الشرق الأوسط، ولمناقشات القنوات والتكامل والمنظومة.",
+        "partners@oceanastra.net"
+      ]
+    ],
+    "cta": {
+      "title": "أخبرنا من أين تودّ أن تبدأ.",
+      "body": "سواء أردت إدخال الذكاء الاصطناعي إلى مؤسستك، أو احتجت نظامًا يناسب قطاعك، صف لنا وضعك وسنخبرك بصراحة أي المسارات ينطبق — وإن لم ينطبق أيٌّ منها، سنقول ذلك أيضًا.",
+      "button": "اتصل بنا"
+    },
+    "footer": {
+      "invobay": "Invobay",
+      "invobayHref": "https://invobay.com/ar/?ref=oceanastra",
+      "faq": "الأسئلة الشائعة",
+      "tagline": "أن يصبح الذكاء الاصطناعي جزءًا من كل مؤسسة في الشرق الأوسط.",
+      "registered": "مسجّلة في دبي، الإمارات العربية المتحدة",
+      "solutionsHeading": "الحلول",
+      "companyHeading": "الشركة",
+      "contactHeading": "التواصل",
+      "solutions": [
+        "بيئة العمل بالذكاء الاصطناعي",
+        "حلول الإدارة القطاعية",
+        "حلول التكامل والشراكات"
+      ],
+      "company": [
+        "من نحن",
+        "الشركاء",
+        "اتصل بنا"
+      ],
+      "address": "3707, Churchill Tower 1, Business Bay, Dubai, United Arab Emirates",
+      "legalLine": "© 2026 أوشن أسترا للتكنولوجيا ذ.م.م. جميع الحقوق محفوظة.",
+      "licenceLine": "الرخصة التجارية 1646635",
+      "privacy": "سياسة الخصوصية",
+      "terms": "شروط الاستخدام"
+    }
+  }
+}

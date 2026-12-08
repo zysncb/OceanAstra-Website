@@ -32,7 +32,7 @@
   },
   "home": {
     "title": "OceanAstra — Bringing AI into every enterprise in the Middle East",
-    "description": "OceanAstra is a Dubai-based technology company supplying and implementing Lark as an authorised reseller, building industry management systems (CarSaas, Invobay) and bringing the world's best technology to enterprises in the Middle East.",
+    "description": "OceanAstra is a Dubai-based technology company supplying and implementing Lark as an authorised reseller, building Invobay for UAE e-invoicing and bringing the world's best technology to enterprises in the Middle East.",
     "hero": {
       "eyebrow": "Dubai, United Arab Emirates",
       "heading": "Bringing AI into every enterprise in the Middle East.",
@@ -82,13 +82,12 @@
           "id": "industry",
           "number": "02",
           "title": "Industry Management Solutions",
-          "summary": "A new way to manage the operations of a specific industry — through AI teammates who hold defined roles, or AI assistance layered onto existing work — and the systems a business is required to run, UAE e-invoicing first among them.",
+          "summary": "",
           "points": [
-            "CarSaas — an ERP for automotive trading in the Middle East, currently in development and launching soon",
             "Invobay — UAE e-invoicing for businesses in the Emirates (built in-house at invobay.com, in development and launching soon): choose a service provider accredited by the Ministry of Finance, get onboarded on EmaraTax, and issue invoices your provider accepts",
             "AI capability added to the systems an industry already runs, without replacing them"
           ],
-          "link": "https://invobay.com",
+          "link": "https://invobay.com/?ref=oceanastra",
           "linkLabel": "Visit invobay.com"
         },
         {
@@ -164,7 +163,7 @@
   },
   "solutions": {
     "title": "Solutions — OceanAstra",
-    "description": "OceanAstra's three lines of business: the AI workplace built on Lark, industry management solutions (CarSaas, Invobay), and integration partnerships bringing global technology to the Middle East.",
+    "description": "OceanAstra's three lines of business: the AI workplace built on Lark, industry management solutions including Invobay for UAE e-invoicing, and integration partnerships bringing global technology to the Middle East.",
     "hero": {
       "eyebrow": "Solutions",
       "heading": "From the organisation to the industry, AI that actually lands.",
@@ -223,23 +222,12 @@
         "id": "industry",
         "number": "02",
         "title": "Industry Management Solutions",
-        "lede": "Either AI teammates who hold defined roles, or AI assistance layered onto existing work — a new operating model for a specific industry, AI capability for the systems it already runs, and the compliance systems a business is now required to operate.",
+        "lede": "",
         "body": [
           "Generic software struggles to match the operating reality of a specific industry, and industry software often stops at recording what already happened. We work deep inside particular industries and build AI capability directly into the business system.",
-          "There are two ways in: AI teammates who take on roles within the process, or AI assistance that strengthens the systems and the people already in place.",
           "This line also covers the systems a business does not choose to run but must. UAE e-invoicing is the immediate one, and Invobay is what we build for it."
         ],
         "groups": [
-          {
-            "title": "CarSaas — automotive trading ERP for the region (in development, launching soon)",
-            "items": [
-              "VIN-level inventory with in-transit, in-bond and in-showroom states",
-              "Purchase, shipping, customs and landed-cost tracking per unit",
-              "Multi-currency purchasing and settlement, with VAT treatment appropriate to UAE requirements",
-              "Chassis-to-invoice traceability for audit and warranty claims",
-              "Sales pipeline, reservations, deposits and delivery handover"
-            ]
-          },
           {
             "title": "Invobay — e-invoicing readiness for UAE businesses (in development, launching soon)",
             "items": [
@@ -248,7 +236,7 @@
               "Issue invoices by form, CSV upload or API, with every mandatory field checked before the invoice reaches the provider",
               "Invoices received through the appointed provider collected in the same place"
             ],
-            "link": "https://invobay.com",
+            "link": "https://invobay.com/?ref=oceanastra",
             "linkLabel": "Visit invobay.com"
           },
           {
@@ -259,18 +247,9 @@
               "OceanAstra does not use data obtained through a provider to solicit that provider's customers",
               "The rules come from the Ministry of Finance and the Federal Tax Authority, and Invobay is not affiliated with either"
             ]
-          },
-          {
-            "title": "How the industry systems are delivered",
-            "items": [
-              "AI teammates or AI assistance, whichever suits the team as it is today",
-              "Arabic, English and Chinese interfaces with correct right-to-left layout",
-              "Deployment on your infrastructure or a hosting arrangement we manage",
-              "Documented APIs so the system is never a dead end"
-            ]
           }
         ],
-        "note": "CarSaas and Invobay are both in development and expected to launch shortly — tell us about your operation and we will say what would carry over."
+        "note": "Invobay is in development and expected to launch shortly — tell us about your operation and we will say what would carry over."
       },
       {
         "id": "integration",
@@ -323,7 +302,7 @@
       "paragraphs": [
         "The companies that keep this region moving — vehicle traders, fit-out contractors, distributors, logistics operators — run on operating models that are genuinely sophisticated. Their software rarely reflects that. AI creates a rare opening: rather than carrying the weight of an old system forward, a company can move straight to a new way of working.",
         "We believe technology knows no borders. The most advanced productivity in the world — wherever it was built — should be within reach of enterprises here. OceanAstra was set up by people who have implemented enterprise systems from both sides, inside the organisations that run them and inside the vendors that sell them. We based the company in Dubai to do the last part properly: bring the technology here, and make it land.",
-        "We work across three lines: the AI workplace, where we supply and implement Lark under a reseller agreement; industry management solutions, including CarSaas for automotive trading and Invobay for UAE e-invoicing; and integration partnerships that bring proven global platforms into the region. They inform each other. What we learn delivering other people's products shapes what we build; what we build shapes what we are willing to recommend."
+        "We work across three lines: the AI workplace, where we supply and implement Lark under a reseller agreement; industry management solutions, including Invobay for UAE e-invoicing; and integration partnerships that bring proven global platforms into the region. They inform each other. What we learn delivering other people's products shapes what we build; what we build shapes what we are willing to recommend."
       ]
     },
     "principles": {
@@ -374,6 +353,12 @@
       "heading": "Want to know more about us?",
       "body": "We are happy to walk through our background, our current projects and how we would approach yours.",
       "button": "Contact us"
+    },
+    "products": {
+      "heading": "Our products",
+      "text": "Invobay, UAE e-invoicing for businesses: ",
+      "linkLabel": "invobay.com",
+      "link": "https://invobay.com/?ref=oceanastra"
     }
   },
   "support": {
@@ -455,7 +440,13 @@
       "heading": "Our office",
       "note": "Visits are by appointment. Please write or call ahead so we can make sure the right people are available."
     },
-    "note": "We reply to every genuine enquiry, normally within one business day. If you have not heard back within two business days, please resend — occasionally messages are filtered."
+    "note": "We reply to every genuine enquiry, normally within one business day. If you have not heard back within two business days, please resend — occasionally messages are filtered.",
+    "invobay": {
+      "before": "For help with Invobay, write to ",
+      "email": "support@invobay.com",
+      "mailto": "mailto:support@invobay.com",
+      "after": "."
+    }
   },
   "privacy": {
     "title": "Privacy Policy — OceanAstra",
@@ -680,7 +671,9 @@
     "terms": "Terms of Use",
     "rights": "All rights reserved.",
     "licenceLabel": "Trade Licence",
-    "registered": "Registered in Dubai, United Arab Emirates"
+    "registered": "Registered in Dubai, United Arab Emirates",
+    "invobay": "Invobay",
+    "invobayHref": "https://invobay.com/?ref=oceanastra"
   },
   "notFound": {
     "title": "Page not found — OceanAstra",

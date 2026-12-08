@@ -135,6 +135,10 @@ def main():
             path = ROOT / (rel if not locale else f"{locale}/{rel}")
             label = f"{'/' + locale if locale else ''}/{page}" if page else f"/{locale or ''}"
             original = path.read_text(encoding="utf-8")
+            if "__bundler/template" not in original:
+                # The home is a static page since the December 2026 redesign (build-home.py): every word is in the response
+                print(f"  {label:<12} {'—':>12} {'—':>11}   static")
+                continue
             before = len(visible_text(PAYLOAD.sub("", original)))
 
             rendered = render(port, f"{locale}/{page}".strip("/"))
