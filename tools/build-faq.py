@@ -5,6 +5,7 @@ Build /faq/ (and its zh and ar counterparts) as plain static pages.
     python3 tools/build-faq.py
 
 Run AFTER prerender.py, which is where the header and footer markup comes from.
+The phone header (menu button and panel below 900px) is added by static_header.py.
 
 The FAQ is not part of the Design Canvas export and cannot be added to it
 without a re-export. Rather than approximate the design by hand, this lifts the
@@ -26,6 +27,8 @@ import html as H
 import json
 import re
 from pathlib import Path
+
+import static_header
 
 ROOT = Path(__file__).resolve().parent.parent
 CO = json.loads((ROOT / "content/company.json").read_text(encoding="utf-8"))
@@ -209,8 +212,8 @@ def main():
     print("  " + "-" * 38)
     for locale in LOCALES:
         header, footer = split(source_page(locale))
-        header = switcher_links(header, locale)
-        page = head(locale) + header + body(locale) + footer + "\n</body>\n</html>\n"
+        header = static_header.phone_header(switcher_links(header, locale), locale)
+        page = static_header.page(head(locale) + header + body(locale) + footer + "\n</body>\n</html>\n")
 
         out = ROOT / ("faq/index.html" if locale == "en" else f"{locale}/faq/index.html")
         out.parent.mkdir(parents=True, exist_ok=True)
