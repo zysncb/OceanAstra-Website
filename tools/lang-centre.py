@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Centre the language switcher's labels (EN, 中文, عربي) vertically in their pills.
+Give every page's language switcher (EN, 中文, عربي) the home page's rounded
+pill, and centre each label in it.
 
     python3 tools/lang-centre.py [--check]
 
@@ -10,30 +11,28 @@ in the Canvas source, so an export brings the old one back. Running it twice
 gives the same result as running it once; --check only reports what is still
 to change.
 
-What was wrong. Each pill is a 22px box made of `padding:6px 9px` around a 10px
-line box, so the line box is centred, not the glyphs. Measured on the rendered
-ink, عربي sat 2.75px below the centre (Noto Kufi Arabic draws well below its
-line box), EN 0.6-0.75px above and 中文 0.5px above.
+The home page (build-home.py) draws its own switcher: a group with a 1px
+#262D42 border, radius 999 and 3px padding, holding three 24px pills, each
+radius 999, 10px from its sides, 10.5px type, flex-centred with line-height 1,
+the Arabic one raised by padding-bottom 5.5px. Every other page now draws the
+same pill, so the header looks the same across the site; before, they had a
+square group with a #1A1F2E border and 22px pills of 10px tracked type.
 
-The fix keeps every pill 22px high and its width unchanged: a fixed height
-with flex centring, then a per-language padding that moves the label by half
-its size (the box is border-box, so the padding comes out of the 22px):
-
-    EN    padding-top 1.3px      moves the label 0.65px down
-    中文  padding-top 1px        moves it 0.5px down
-    عربي  padding-bottom 5.5px   moves it 2.75px up
-
-The home page is built by build-home.py with its own switcher and is not
-touched here.
+Centring, measured on the rendered ink. In the old 22px pills with flex
+centring and no padding, عربي sat 2.75px below the centre (Noto Kufi Arabic
+draws well below its line box), EN up to 0.4px above and 中文 on it. In the
+24px pill the Arabic label takes padding-bottom 5.5px, as on the home page,
+which moves it 2.75px up; EN and 中文 take no vertical padding, as on the home
+page, and stay within 0.5px of the centre.
 
 The switcher appears in three shapes, all edited here:
 
-  * the Design Canvas template, which renders the live page: the button's
-    style string, plus a `pad` value in its `langs` map;
+  * the Design Canvas template, which renders the live page: the group's and
+    the button's style strings, plus `font` and `pad` in its `langs` map;
   * the prerendered copy of the same buttons (prerender.py), which crawlers
     and the first paint see;
   * the links that build-faq.py and build-lark.py make from those buttons on
-    /faq/ and /lark/, which append `display: inline-block` to the style.
+    /faq/ and /lark/, which append `text-decoration: none` to the style.
 """
 
 import json
@@ -43,27 +42,47 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-PAD = {"en": "1.3px 9px 0px", "zh": "1px 9px 0px", "ar": "0px 9px 5.5px"}
+# Each label's padding (top, sides, bottom) in the 24px pill.
+PAD = {"en": "0px 10px 0px", "zh": "0px 10px 0px", "ar": "0px 10px 5.5px"}
 LABEL = {"EN": "en", "中文": "zh", "عربي": "ar"}
-BOX = "box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 22px;"
+LATIN_FONT = "'JetBrains Mono','Noto Sans SC',monospace"
 
 TEMPLATE = re.compile(r'(<script type="__bundler/template">)(.*?)(</script>)', re.S)
 
-# The template, decoded: the button's style and the langs map.
-TPL_OLD = "padding:6px 9px; line-height:1;"
-TPL_NEW = ("box-sizing:border-box; display:inline-flex; align-items:center; "
-           "justify-content:center; height:22px; padding:{{ l.pad }}; line-height:1;")
+# The template, decoded. The group: the export's square one, or already done.
+GROUP_OLD = "gap:2px; border:1px solid #1A1F2E; padding:3px;"
+GROUP_NEW = "gap:2px; border:1px solid #262D42; border-radius:999px; padding:3px;"
+# The button: from its font size to its line height, in any earlier shape (the
+# export's `padding:6px 9px`, the 22px centred box) or already done.
+BUTTON = re.compile(
+    r"font-size:10(?:\.5)?px; (?:letter-spacing:\{\{ l\.track \}\}; )?"
+    r"(?:box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; height:2[24]px; )?"
+    r"padding:(?:6px 9px|\{\{ l\.pad \}\}); line-height:1;(?: border-radius:999px;)?")
+BUTTON_NEW = ("font-size:10.5px; box-sizing:border-box; display:inline-flex; align-items:center; "
+              "justify-content:center; height:24px; padding:{{ l.pad }}; line-height:1; border-radius:999px;")
+FONT_AT = re.compile(r'font: l\.code === "ar" \? "\'Noto Kufi Arabic\',sans-serif" : "[^"]*",')
+FONT_NEW = f'font: l.code === "ar" ? "\'Noto Kufi Arabic\',sans-serif" : "{LATIN_FONT}",'
 MAP_AT = 'track: l.code === "ar" ? "0" : "0.1em",'
-MAP_ADD = (f'\n        pad: l.code === "ar" ? "{PAD["ar"]}" : l.code === "zh" ? "{PAD["zh"]}"'
+PAD_LINE = re.compile(r'\n\s*pad: l\.code === "ar" \? "[^"]*" : l\.code === "zh" \? "[^"]*" : "[^"]*",')
+PAD_NEW = (f'\n        pad: l.code === "ar" ? "{PAD["ar"]}" : l.code === "zh" ? "{PAD["zh"]}"'
            f' : "{PAD["en"]}",')
 
-# The prerendered buttons and the /faq/ and /lark/ links: the pill's padding,
-# then (links only) what build-faq.py and build-lark.py append, then the label.
+# The prerendered group, and the prerendered buttons and /faq/ and /lark/ links:
+# the style from the font to the line height, what build-faq.py and
+# build-lark.py append, then the label.
+GROUP_RENDERED = re.compile(
+    r"gap: 2px; border: 1px solid rgb\((?:26, 31, 46|38, 45, 66)\);(?: border-radius: 999px;)? padding: 3px;")
+GROUP_RENDERED_NEW = "gap: 2px; border: 1px solid rgb(38, 45, 66); border-radius: 999px; padding: 3px;"
 RENDERED = re.compile(
-    r'padding: (?:6px 9px|[0-9.]+px 9px [0-9.]+px); line-height: 1;'
-    r'(?P<tail>(?:; text-decoration: none;(?: display: inline-(?:block|flex);)?)?)'
+    r"font-family: (?P<font>(?:[^;&]|&quot;)*); font-size: 10(?:\.5)?px;(?: letter-spacing: [^;]*;)?"
+    r"(?: box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 2[24]px;)?"
+    r" padding: [0-9.]+px(?: [0-9.]+px){0,2}; line-height: 1;(?: border-radius: 999px;)?"
+    r"(?P<tail>(?:; text-decoration: none;(?: display: inline-(?:block|flex);)?)?)"
     r'(?P<rest>">(?:<span class="sc-interp">)?(?P<label>EN|中文|عربي)<)')
-BOX_BEFORE = re.compile(re.escape(BOX) + r" ")
+RENDERED_FONT = {
+    "ar": "&quot;Noto Kufi Arabic&quot;, sans-serif",
+    "latin": "&quot;JetBrains Mono&quot;, &quot;Noto Sans SC&quot;, monospace",
+}
 
 
 def edit_template(html):
@@ -71,13 +90,20 @@ def edit_template(html):
     if not match:
         return html, 0
     template = json.loads(match.group(2))
-    edited = template
-    if TPL_OLD in edited:
-        edited = edited.replace(TPL_OLD, TPL_NEW)
-    if "pad: l.code" not in edited:
+    edited = template.replace(GROUP_OLD, GROUP_NEW)
+    if GROUP_NEW not in edited:
+        sys.exit("the switcher's group has changed; update GROUP_OLD")
+    edited, buttons = BUTTON.subn(BUTTON_NEW, edited)
+    if buttons != 1:
+        sys.exit(f"found {buttons} switcher buttons in the template; update BUTTON")
+    edited, fonts = FONT_AT.subn(FONT_NEW, edited)
+    if fonts != 1:
+        sys.exit("the langs map's font has changed; update FONT_AT")
+    edited, pads = PAD_LINE.subn(PAD_NEW, edited)
+    if not pads:
         if MAP_AT not in edited:
             sys.exit("the langs map has changed; update MAP_AT")
-        edited = edited.replace(MAP_AT, MAP_AT + MAP_ADD)
+        edited = edited.replace(MAP_AT, MAP_AT + PAD_NEW)
     if edited == template:
         return html, 0
     encoded = json.dumps(edited, ensure_ascii=False).replace("</", "<\\/")
@@ -90,15 +116,15 @@ def edit_rendered(html):
     def pill(m):
         nonlocal count
         count += 1
-        pad = PAD[LABEL[m.group("label")]]
+        code = LABEL[m.group("label")]
+        font = RENDERED_FONT["ar" if code == "ar" else "latin"]
         tail = "; text-decoration: none;" if m.group("tail") else ""
-        return f"padding: {pad}; line-height: 1;{tail}{m.group('rest')}"
+        return (f"font-family: {font}; font-size: 10.5px; box-sizing: border-box; display: inline-flex; "
+                f"align-items: center; justify-content: center; height: 24px; padding: {PAD[code]}; "
+                f"line-height: 1; border-radius: 999px;{tail}{m.group('rest')}")
 
     html = RENDERED.sub(pill, html)
-    # The box goes in front of the padding once; drop any earlier copy first.
-    html = BOX_BEFORE.sub("", html)
-    html = re.sub(r"padding: ([0-9.]+px 9px [0-9.]+px); line-height: 1;",
-                  lambda m: f"{BOX} padding: {m.group(1)}; line-height: 1;", html)
+    html = GROUP_RENDERED.sub(GROUP_RENDERED_NEW, html)
     return html, count
 
 
