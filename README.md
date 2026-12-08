@@ -51,7 +51,7 @@ python3 tools/analytics.py <令牌>   # 令牌：grep -o '"token": "[0-9a-f]*"' 
 
 `build-home.py`、`build-faq.py` 与 `build-lark.py` 重建页面时不带分析脚本，所以 `analytics.py` 必须跑在最后。
 
-`lang-centre.py` 把其余页面页眉的语言切换（EN、中文、عربي）换成首页的圆角样式，全站页眉因此一致：外框 1px `#262D42`、圆角 999px、内边距 3px；按钮 24px 高、圆角 999px，flex 居中、`line-height: 1`，字号和字体与首页相同，عربي 另加 5.5px 的底部内边距，同首页。它同时改导出页的模板、预渲染副本和 `/faq/`、`/lark/` 的静态链接；`build-faq.py`、`build-lark.py` 从隐私页抄页眉时会保留它。跑两次与跑一次结果相同，`--check` 只报告还没改的页面。首页由 `build-home.py` 生成，这套样式出自那里，不归它管。
+`lang-centre.py` 把其余页面页眉的语言切换（EN、中文、عربي）换成首页的圆角样式，全站页眉因此一致：外框 1px `#262D42`、圆角 999px、内边距 3px；按钮 24px 高、圆角 999px，flex 居中、`line-height: 1`，字号和字体与首页相同，عربي 另加 5.5px 的底部内边距，同首页；悬停也同首页：非当前语言的按钮变为 `#161C2E` 底、`#F2F2F0` 字，200ms 过渡，当前语言不变（导出页靠每个按钮的 `--hover-bg`、`--hover-fg` 和 `style-hover`，`/faq/`、`/lark/` 靠页内 `<style>` 的一条规则）。它同时改导出页的模板、预渲染副本和 `/faq/`、`/lark/` 的静态链接；`build-faq.py`、`build-lark.py` 从隐私页抄页眉时会保留它。跑两次与跑一次结果相同，`--check` 只报告还没改的页面。首页由 `build-home.py` 生成，这套样式出自那里，不归它管。
 
 `/faq/` 与 `/lark/` 是静态页，没有页面脚本包，而页面脚本包是按窗口宽度选页眉的（900px 以下是手机页眉）。`prerender.py` 按桌面宽度渲染，所以这两组页面从隐私页抄来的是桌面页眉。`tools/static_header.py`（由 `build-faq.py`、`build-lark.py` 调用）在旁边补上手机页眉：语言按钮后的菜单按钮、页眉下的菜单面板（与桌面导航同样的链接），以及菜单打开或页面下滚 40px 后页眉的深色底，数值都取自页面脚本包。900px 处由 CSS 在两者之间切换，桌面页眉不变。菜单可用 Esc 关闭，宽度到 900px 以上时自动收起。
 
