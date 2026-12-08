@@ -51,7 +51,7 @@ python3 tools/analytics.py <令牌>   # 令牌：grep -o '"token": "[0-9a-f]*"' 
 
 `build-home.py`、`build-faq.py` 与 `build-lark.py` 重建页面时不带分析脚本，所以 `analytics.py` 必须跑在最后。
 
-`lang-centre.py` 把其余页面页眉的语言切换（EN、中文、عربي）换成首页的圆角样式，全站页眉因此一致：外框 1px `#262D42`、圆角 999px、内边距 3px；按钮 24px 高、圆角 999px，flex 居中、`line-height: 1`，字号和字体与首页相同，عربي 另加 5.5px 的底部内边距，同首页。它同时改导出页的模板、预渲染副本和 `/faq/`、`/lark/` 的静态链接；`build-faq.py`、`build-lark.py` 从隐私页抄页眉时会保留它。跑两次与跑一次结果相同，`--check` 只报告还没改的页面。首页由 `build-home.py` 生成，这套样式出自那里，不归它管。
+`lang-centre.py` 把其余页面页眉的语言切换（EN、中文、عربي）换成首页的圆角样式，全站页眉因此一致：外框 1px `#262D42`、圆角 999px、内边距 3px；按钮 24px 高、圆角 999px，flex 居中、`line-height: 1`，字号和字体与首页相同，عربي 另加 5.5px 的底部内边距，同首页；悬停也同首页：非当前语言的按钮变为 `#161C2E` 底、`#F2F2F0` 字，200ms 过渡，当前语言不变（导出页靠每个按钮的 `--hover-bg`、`--hover-fg` 和 `style-hover`，`/faq/`、`/lark/` 靠页内 `<style>` 的一条规则）。它同时改导出页的模板、预渲染副本和 `/faq/`、`/lark/` 的静态链接；`build-faq.py`、`build-lark.py` 从隐私页抄页眉时会保留它。跑两次与跑一次结果相同，`--check` 只报告还没改的页面。首页由 `build-home.py` 生成，这套样式出自那里，不归它管。
 
 改了指向 invobay.com 的文案（`about.products`、`contact.invobay`、`footer.invobay`、`footer.invobayHref`、首页业务线 02 的 `link`）时，先跑 `python3 tools/pair-invobay.py` 和 `python3 tools/prerender.py`，再按上面的顺序跑：这几处在页面模板里，`seo-inject.py` 管不到。首页的两处（业务线 02 的 `link` 与页脚的 `invobayHref`）在 `content/home.json` 里，改完跑 `build-home.py` 即可。见下面「两站互相引导」。
 

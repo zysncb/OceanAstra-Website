@@ -296,7 +296,7 @@ nav a[aria-current],nav a:hover{{color:#F2F2F0}}nav a:hover{{background-image:{W
 .mail{{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid #1A1F2E;border-radius:18px;background:rgba(7,9,15,.6)}}
 .mail .k{{font-size:13px;color:#8B98FF;font-weight:500}}.mail p{{font-size:14px;line-height:1.7;color:#8A93A8;flex:1}}
 code{{font-family:'JetBrains Mono',monospace;font-size:13px}}
-.mail a,.fc a{{direction:ltr;unicode-bidi:isolate;align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:13px}}.mail a:hover code,.fc a:hover code{{color:#F2F2F0}}
+.mail a,.fc a{{direction:ltr;unicode-bidi:isolate;align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:13px}}.mail a:hover code,.fc a:hover code{{color:#F2F2F0}}[dir=rtl] .mail a{{align-self:flex-end}}
 footer{{border-top:1px solid #141A28;padding:80px 0 40px}}
 .fg{{display:grid;grid-template-columns:1.4fr 1fr .8fr 1.2fr;gap:48px}}
 .fg .col{{display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:#8A93A8;align-items:flex-start}}
@@ -397,7 +397,7 @@ def build(lang):
 <div class="w">
 <div data-reveal-soft=""><span class="lab">{e(t["hero"]["eyebrow"])}</span><h1>{e(t["hero"]["h1"])}</h1><p class="lead">{e(t["hero"]["lede"])}</p>
 <div class="cta"><a class="btn pri" href="solutions/">{e(t["hero"]["cta1"])}</a><a class="btn sec" href="contact/">{e(t["hero"]["cta2"])}</a></div></div>
-<div class="band" data-reveal-soft=""><img src="{IMG_BAND[0]}" alt="" width="{IMG_BAND[1]}" height="{IMG_BAND[2]}" fetchpriority="high"><a class="credit" href="{CREDIT_BAND[1]}" target="_blank" rel="noopener" dir="ltr">{e(CREDIT_BAND[0])}</a>
+<div class="band" data-reveal-soft=""><img src="{IMG_BAND[0]}" alt="" width="{IMG_BAND[1]}" height="{IMG_BAND[2]}" fetchpriority="high"><a class="credit" href="{CREDIT_BAND[1]}" target="_blank" rel="noopener"><span dir="ltr">{e(CREDIT_BAND[0])}</span></a>
 <div class="facts">{creds}</div></div>
 </div></section>
 <section class="s" id="believe"><div class="w">
@@ -411,7 +411,7 @@ def build(lang):
 </div></section>
 <section class="s" id="about"><div class="w about">
 <div class="txt" data-reveal=""><span class="lab">{e(t["about"]["eyebrow"])}</span><div class="head"><h2>{e(t["about"]["title"])}</h2></div>{"".join(f"<p>{e(p)}</p>" for p in t["about"]["paras"])}<a class="ul" href="about/">{e(t["about"]["cta"])}</a></div>
-<div class="photo" data-reveal=""><img src="{IMG_ABOUT[0]}" alt="" width="{IMG_ABOUT[1]}" height="{IMG_ABOUT[2]}" loading="lazy"><a class="credit" href="{CREDIT_ABOUT[1]}" target="_blank" rel="noopener" dir="ltr">{e(CREDIT_ABOUT[0])}</a></div>
+<div class="photo" data-reveal=""><img src="{IMG_ABOUT[0]}" alt="" width="{IMG_ABOUT[1]}" height="{IMG_ABOUT[2]}" loading="lazy"><a class="credit" href="{CREDIT_ABOUT[1]}" target="_blank" rel="noopener"><span dir="ltr">{e(CREDIT_ABOUT[0])}</span></a></div>
 </div></section>
 <section class="s alt" id="solutions"><div class="w">
 <div class="head" data-reveal=""><span class="lab">{e(t["work"]["eyebrow"])}</span><h2>{e(t["work"]["title"])}</h2><p>{e(t["work"]["lede"])}</p></div>
