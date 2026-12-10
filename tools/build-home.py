@@ -340,7 +340,7 @@ OFFER_JS = (ROOT / "tools/offer.js").read_text(encoding="utf-8")
 
 
 def offer(w):
-    words = {k: w[k] for k in ("label", "pill", "days", "hero", "sentence", "months")}
+    words = {k: w[k] for k in ("label", "pill", "days", "hero", "sentence")}
     return (f'<div class="offer" data-offer-box="" hidden><div class="ofr" data-offer="{a(json.dumps(words, ensure_ascii=False))}" '
             f'data-src="{a(CAMPAIGN)}"></div><a class="oterms" href="{a(w["termsHref"])}" target="_blank" rel="noopener">'
             f'{e(w["terms"])}</a></div>')

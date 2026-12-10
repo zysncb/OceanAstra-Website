@@ -4,9 +4,9 @@
 // The words for each language are content/home.json's work.offer. The facts come from Invobay's public campaign read,
 // GET https://saas.invobay.com/api/portal/v1/campaign (no cookie, no referrer, 5 s at most), so an offer period that
 // starts, changes or ends shows without publishing this site. Each period is its own offer: the coupon shows the open
-// period's gift months, "subscribe now and get N months free" as invobay.com's banner says it, and "limited time, X
-// days", X counting Dubai days to that period's last day, the day itself included (1 on the last day). Anything else
-// leaves the card as it was: a failed or slow read, an answer without an open period.
+// period's gift months in the big text, a sentence that is the same in every period ("subscribe now to get them"),
+// and "limited time, X days", X counting Dubai days to that period's last day, the day itself included (1 on the last
+// day). Anything else leaves the card as it was: a failed or slow read, an answer without an open period.
 //
 // Run the tests with: node --test tools/offer.test.mjs
 (function () {
@@ -46,7 +46,7 @@
       label: words.label,
       days: words.pill.replace('{days}', plural(lang, days, words.days)),
       hero: plural(lang, months, words.hero),
-      sentence: words.sentence.replace('{months}', plural(lang, months, words.months)),
+      sentence: words.sentence,
     };
   }
 

@@ -23,15 +23,15 @@ const pieces = (body, iso, lang) => offerPieces(body, at(iso), lang, words(lang)
 test('the first period on its first day, in the three languages', () => {
   assert.deepEqual(pieces(FIRST, '2026-12-15T00:00:00+04:00', 'en'), {
     lang: 'en', label: 'Early Bird Offer', days: 'Limited time · 48 days', hero: '12 gift months',
-    sentence: 'Subscribe now and get 12 months free.',
+    sentence: 'Subscribe now to get them.',
   });
   assert.deepEqual(pieces(FIRST, '2026-12-15T00:00:00+04:00', 'zh'), {
     lang: 'zh', label: '电子发票早鸟优惠', days: '限时 48 天', hero: '再送 12 个月',
-    sentence: '现在订阅，立即赠送 12 个月。',
+    sentence: '现在订阅，立即赠送。',
   });
   assert.deepEqual(pieces(FIRST, '2026-12-15T00:00:00+04:00', 'ar'), {
     lang: 'ar', label: 'عرض الاشتراك المبكر', days: 'لفترة محدودة · 48 يومًا', hero: '12 شهرًا مجانًا',
-    sentence: 'اشترك الآن واحصل على 12 شهرًا مجانًا.',
+    sentence: 'اشترك الآن واحصل عليها.',
   });
 });
 
@@ -48,12 +48,12 @@ test('the days count Dubai days to the period’s last day, not to the campaign�
 test('February and March show their own gift and last day', () => {
   assert.deepEqual(pieces(FEB, '2027-02-01T00:00:00+04:00', 'zh'), {
     lang: 'zh', label: '电子发票早鸟优惠', days: '限时 28 天', hero: '再送 10 个月',
-    sentence: '现在订阅，立即赠送 10 个月。',
+    sentence: '现在订阅，立即赠送。',
   });
   assert.equal(pieces(FEB, '2027-02-01T00:00:00+04:00', 'ar').hero, '10 أشهر مجانًا');
   assert.equal(pieces(MAR, '2027-03-10T12:00:00+04:00', 'en').hero, '8 gift months');
   assert.equal(pieces(MAR, '2027-03-10T12:00:00+04:00', 'en').sentence,
-    'Subscribe now and get 8 months free.');
+    'Subscribe now to get them.');
   assert.equal(pieces(MAR, '2027-03-10T12:00:00+04:00', 'ar').hero, '8 أشهر مجانًا');
 });
 
@@ -74,21 +74,19 @@ test('Arabic days take CLDR’s plural forms', () => {
   assert.equal(pieces(FIRST, '2027-01-30T08:00:00+04:00', 'en').days, 'Limited time · 2 days');
 });
 
-test('the sentence names the period’s gift months as invobay.com’s banner does, in each language’s plural', () => {
+test('the sentence is the same in every period; the gift months are the big text’s', () => {
   const gift = (n) => ({ window: { ...FIRST.window, gift_months: n }, ends_at: FIRST.ends_at });
-  const sentence = (n, lang) => pieces(gift(n), '2026-12-20T09:00:00+04:00', lang).sentence;
-  assert.equal(sentence(1, 'en'), 'Subscribe now and get 1 month free.');
-  assert.equal(sentence(2, 'en'), 'Subscribe now and get 2 months free.');
-  assert.equal(sentence(1, 'zh'), '现在订阅，立即赠送 1 个月。');
-  assert.equal(sentence(1, 'ar'), 'اشترك الآن واحصل على شهر واحد مجانًا.');
-  assert.equal(sentence(2, 'ar'), 'اشترك الآن واحصل على شهرين مجانًا.');
-  assert.equal(sentence(3, 'ar'), 'اشترك الآن واحصل على 3 أشهر مجانًا.');
-  assert.equal(sentence(10, 'ar'), 'اشترك الآن واحصل على 10 أشهر مجانًا.');
-  assert.equal(sentence(11, 'ar'), 'اشترك الآن واحصل على 11 شهرًا مجانًا.');
-  assert.equal(sentence(100, 'ar'), 'اشترك الآن واحصل على 100 شهر مجانًا.');
+  for (const lang of ['en', 'zh', 'ar']) {
+    const one = pieces(gift(1), '2026-12-20T09:00:00+04:00', lang);
+    const many = pieces(gift(11), '2026-12-20T09:00:00+04:00', lang);
+    assert.equal(one.sentence, many.sentence, lang);
+    assert.doesNotMatch(one.sentence, /\d/, lang);
+  }
+  assert.equal(pieces(gift(1), '2026-12-20T09:00:00+04:00', 'en').hero, '1 gift month');
+  assert.equal(pieces(gift(2), '2026-12-20T09:00:00+04:00', 'ar').hero, 'شهران مجانًا');
 });
 
-test('a line of the sentence never ends on the number: the number and its word break as one', () => {
+test('a line never ends on a number: the number and its word break as one', () => {
   const words = (s) => tokens(s).filter((t) => t.trim());
   assert.deepEqual(words('Subscribe now and get 12 months free.'), ['Subscribe', 'now', 'and', 'get', '12 months', 'free.']);
   assert.deepEqual(words('اشترك الآن واحصل على 12 شهرًا مجانًا.'), ['اشترك', 'الآن', 'واحصل', 'على', '12 شهرًا', 'مجانًا.']);

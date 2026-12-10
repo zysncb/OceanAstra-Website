@@ -124,11 +124,7 @@
           "one": "# gift month",
           "other": "# gift months"
         },
-        "sentence": "Subscribe now and get {months} free.",
-        "months": {
-          "one": "# month",
-          "other": "# months"
-        },
+        "sentence": "Subscribe now to get them.",
         "terms": "Offer terms",
         "termsHref": "https://invobay.com/offer-terms/?ref=oceanastra"
       }
@@ -325,10 +321,7 @@
         "hero": {
           "other": "再送 # 个月"
         },
-        "sentence": "现在订阅，立即赠送 {months}。",
-        "months": {
-          "other": "# 个月"
-        },
+        "sentence": "现在订阅，立即赠送。",
         "terms": "优惠条款",
         "termsHref": "https://invobay.com/zh/offer-terms/?ref=oceanastra"
       }
@@ -533,14 +526,7 @@
           "many": "# شهرًا مجانًا",
           "other": "# شهر مجانًا"
         },
-        "sentence": "اشترك الآن واحصل على {months} مجانًا.",
-        "months": {
-          "one": "شهر واحد",
-          "two": "شهرين",
-          "few": "# أشهر",
-          "many": "# شهرًا",
-          "other": "# شهر"
-        },
+        "sentence": "اشترك الآن واحصل عليها.",
         "terms": "شروط العرض",
         "termsHref": "https://invobay.com/ar/offer-terms/?ref=oceanastra"
       }
