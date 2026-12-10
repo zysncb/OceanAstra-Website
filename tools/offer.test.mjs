@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const require = createRequire(import.meta.url);
-const { offerPieces } = require('./offer.js');
+const { offerPieces, tokens } = require('./offer.js');
 const HOME = JSON.parse(readFileSync(new URL('../content/home.json', import.meta.url), 'utf8'));
 const words = (lang) => HOME[lang].work.offer;
 
@@ -23,15 +23,15 @@ const pieces = (body, iso, lang) => offerPieces(body, at(iso), lang, words(lang)
 test('the first period on its first day, in the three languages', () => {
   assert.deepEqual(pieces(FIRST, '2026-12-15T00:00:00+04:00', 'en'), {
     lang: 'en', label: 'Early Bird Offer', days: 'Limited time · 48 days', hero: '12 gift months',
-    sentence: 'Subscribe by 31 Jan 2027. The gift starts after your paid years.',
+    sentence: 'Subscribe now and get 12 months free.',
   });
   assert.deepEqual(pieces(FIRST, '2026-12-15T00:00:00+04:00', 'zh'), {
     lang: 'zh', label: '电子发票早鸟优惠', days: '限时 48 天', hero: '再送 12 个月',
-    sentence: '2027年1月31日前订阅，付费年数之后赠送。',
+    sentence: '现在订阅，立即赠送 12 个月。',
   });
   assert.deepEqual(pieces(FIRST, '2026-12-15T00:00:00+04:00', 'ar'), {
     lang: 'ar', label: 'عرض الاشتراك المبكر', days: 'لفترة محدودة · 48 يومًا', hero: '12 شهرًا مجانًا',
-    sentence: 'اشترك قبل 31 يناير 2027، وتبدأ الهدية بعد السنوات المدفوعة.',
+    sentence: 'اشترك الآن واحصل على 12 شهرًا مجانًا.',
   });
 });
 
@@ -48,12 +48,12 @@ test('the days count Dubai days to the period’s last day, not to the campaign�
 test('February and March show their own gift and last day', () => {
   assert.deepEqual(pieces(FEB, '2027-02-01T00:00:00+04:00', 'zh'), {
     lang: 'zh', label: '电子发票早鸟优惠', days: '限时 28 天', hero: '再送 10 个月',
-    sentence: '2027年2月28日前订阅，付费年数之后赠送。',
+    sentence: '现在订阅，立即赠送 10 个月。',
   });
   assert.equal(pieces(FEB, '2027-02-01T00:00:00+04:00', 'ar').hero, '10 أشهر مجانًا');
   assert.equal(pieces(MAR, '2027-03-10T12:00:00+04:00', 'en').hero, '8 gift months');
   assert.equal(pieces(MAR, '2027-03-10T12:00:00+04:00', 'en').sentence,
-    'Subscribe by 31 Mar 2027. The gift starts after your paid years.');
+    'Subscribe now and get 8 months free.');
   assert.equal(pieces(MAR, '2027-03-10T12:00:00+04:00', 'ar').hero, '8 أشهر مجانًا');
 });
 
@@ -72,6 +72,27 @@ test('Arabic days take CLDR’s plural forms', () => {
   assert.equal(ar('2027-01-22T08:00:00+04:00'), 'لفترة محدودة · 10 أيام');
   assert.equal(ar('2027-01-21T08:00:00+04:00'), 'لفترة محدودة · 11 يومًا');
   assert.equal(pieces(FIRST, '2027-01-30T08:00:00+04:00', 'en').days, 'Limited time · 2 days');
+});
+
+test('the sentence names the period’s gift months as invobay.com’s banner does, in each language’s plural', () => {
+  const gift = (n) => ({ window: { ...FIRST.window, gift_months: n }, ends_at: FIRST.ends_at });
+  const sentence = (n, lang) => pieces(gift(n), '2026-12-20T09:00:00+04:00', lang).sentence;
+  assert.equal(sentence(1, 'en'), 'Subscribe now and get 1 month free.');
+  assert.equal(sentence(2, 'en'), 'Subscribe now and get 2 months free.');
+  assert.equal(sentence(1, 'zh'), '现在订阅，立即赠送 1 个月。');
+  assert.equal(sentence(1, 'ar'), 'اشترك الآن واحصل على شهر واحد مجانًا.');
+  assert.equal(sentence(2, 'ar'), 'اشترك الآن واحصل على شهرين مجانًا.');
+  assert.equal(sentence(3, 'ar'), 'اشترك الآن واحصل على 3 أشهر مجانًا.');
+  assert.equal(sentence(10, 'ar'), 'اشترك الآن واحصل على 10 أشهر مجانًا.');
+  assert.equal(sentence(11, 'ar'), 'اشترك الآن واحصل على 11 شهرًا مجانًا.');
+  assert.equal(sentence(100, 'ar'), 'اشترك الآن واحصل على 100 شهر مجانًا.');
+});
+
+test('a line of the sentence never ends on the number: the number and its word break as one', () => {
+  const words = (s) => tokens(s).filter((t) => t.trim());
+  assert.deepEqual(words('Subscribe now and get 12 months free.'), ['Subscribe', 'now', 'and', 'get', '12 months', 'free.']);
+  assert.deepEqual(words('اشترك الآن واحصل على 12 شهرًا مجانًا.'), ['اشترك', 'الآن', 'واحصل', 'على', '12 شهرًا', 'مجانًا.']);
+  assert.deepEqual(words('اشترك الآن واحصل على شهرين مجانًا.'), ['اشترك', 'الآن', 'واحصل', 'على', 'شهرين', 'مجانًا.']);
 });
 
 // Rarely: between periods, after the campaign, or an answer that can't be used

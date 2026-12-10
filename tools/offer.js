@@ -4,9 +4,9 @@
 // The words for each language are content/home.json's work.offer. The facts come from Invobay's public campaign read,
 // GET https://saas.invobay.com/api/portal/v1/campaign (no cookie, no referrer, 5 s at most), so an offer period that
 // starts, changes or ends shows without publishing this site. Each period is its own offer: the coupon shows the open
-// period's gift months, the last day to subscribe in it, and "limited time, X days", X counting Dubai days to that
-// period's last day, the day itself included (1 on the last day). Anything else leaves the card as it was: a failed or
-// slow read, an answer without an open period.
+// period's gift months, "subscribe now and get N months free" as invobay.com's banner says it, and "limited time, X
+// days", X counting Dubai days to that period's last day, the day itself included (1 on the last day). Anything else
+// leaves the card as it was: a failed or slow read, an answer without an open period.
 //
 // Run the tests with: node --test tools/offer.test.mjs
 (function () {
@@ -14,22 +14,10 @@
 
   var DAY = 86400000;
   var DUBAI = 4 * 3600000;
-  var MON = {
-    en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-    ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
-  };
 
   /** The Dubai day holding instant `t`, as a day number. */
   function dubaiDay(t) {
     return Math.floor((t + DUBAI) / DAY);
-  }
-
-  /** A day number written as invobay.com writes dates: 31 Jan 2027 · 2027年1月31日 · 31 يناير 2027. */
-  function fmtDate(day, lang) {
-    var d = new Date(day * DAY);
-    var y = d.getUTCFullYear(), m = d.getUTCMonth(), n = d.getUTCDate();
-    if (lang === 'zh') return y + '年' + (m + 1) + '月' + n + '日';
-    return n + ' ' + (MON[lang] || MON.en)[m] + ' ' + y;
   }
 
   /** `n` in the form its language's plural rules pick (CLDR, through Intl.PluralRules); `#` stands for the number. */
@@ -58,12 +46,13 @@
       label: words.label,
       days: words.pill.replace('{days}', plural(lang, days, words.days)),
       hero: plural(lang, months, words.hero),
-      sentence: words.sentence.replace('{date}', fmtDate(last, lang)),
+      sentence: words.sentence.replace('{months}', plural(lang, months, words.months)),
     };
   }
 
   // The drawing. Tokens a line may end after: words for Latin and Arabic, single characters for Han, with closing
-  // punctuation kept on the character before it.
+  // punctuation kept on the character before it. A number and the word after it are one token ("12 months",
+  // "12 شهرًا"), so a line never ends on the number.
   var NS = 'http://www.w3.org/2000/svg';
   var HAN = /[㐀-鿿]/;
 
@@ -75,7 +64,7 @@
   }
 
   function tokens(s) {
-    return s.match(/[㐀-鿿豈-﫿][，。；：、！？）」』》]*|[^\s㐀-鿿]+[，。；：、！？]*|\s+/gu) || [];
+    return s.match(/[㐀-鿿豈-﫿][，。；：、！？）」』》]*|\d+ [^\s㐀-鿿]+[，。；：、！？]*|[^\s㐀-鿿]+[，。；：、！？]*|\s+/gu) || [];
   }
 
   function width(meas, s) {
@@ -107,6 +96,8 @@
     var n = lines.length;
     if (n > 1 && !/\s/.test(lines[n - 1]) && !HAN.test(lines[n - 1])) {
       var i = lines[n - 2].lastIndexOf(' ');
+      // The word moved down takes its number with it
+      if (i > 0 && /(^|\s)\d+$/.test(lines[n - 2].slice(0, i))) i = lines[n - 2].lastIndexOf(' ', i - 1);
       if (i > 0) {
         var moved = lines[n - 2].slice(i + 1) + ' ' + lines[n - 1];
         if (width(meas, moved) <= max) { lines[n - 2] = lines[n - 2].slice(0, i); lines[n - 1] = moved; }
@@ -232,7 +223,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { offerPieces: offerPieces, fmtDate: fmtDate, dubaiDay: dubaiDay };
+    module.exports = { offerPieces: offerPieces, dubaiDay: dubaiDay, tokens: tokens };
   } else {
     boot();
   }

@@ -230,11 +230,11 @@ oceanastra.net 讲公司，invobay.com 讲产品，互相引导访客。对外�
 Invobay 的早鸟优惠在首页 02 卡的 Invobay 块里显示为一张朱红色优惠券（SVG），位于说明文字之后、「访问 invobay.com」按钮之前。
 
 - **何时显示**：页面在浏览器里读 Invobay 的公开活动接口 `GET https://saas.invobay.com/api/portal/v1/campaign`，不带 Cookie 和来源页，最多等 5 秒。只有接口给出一个正在进行的时段时才画；没有时段、读失败或超时，整块不出现，02 卡和没有优惠时一样。时段开始、改动或结束都不用重新发布本站。
-- **一个时段一个优惠**：优惠券只讲当前时段：送几个月（大字）、几号前订阅（句子）、「限时 X 天」（胶囊）。X 按迪拜日期数到当前时段的最后一天，含当天，最后一天是 1。
+- **一个时段一个优惠**：优惠券只讲当前时段：送几个月（大字）、「现在订阅，立即赠送 N 个月。」（句子，与 invobay.com 的横幅同一句）、「限时 X 天」（胶囊）。X 按迪拜日期数到当前时段的最后一天，含当天，最后一天是 1。
 - **文案**在 `content/home.json` 各语言的 `work.offer`：
   - `label`、`pill`；
-  - `days` 与 `hero`：按 CLDR 复数规则分形式，`#` 代表数字；
-  - `sentence`：`{date}` 是该时段的最后一天，日期写法与 invobay.com 相同；
+  - `days`、`hero` 与 `months`：按 CLDR 复数规则分形式，`#` 代表数字；
+  - `sentence`：`{months}` 是该时段送的月数，按 `months` 的复数形式写（阿文在 على 之后，两个月是 شهرين）；
   - `terms` 与 `termsHref`：invobay.com 同语言的优惠条款页，带 `?ref=oceanastra`。
   - 说法与 invobay.com 和 Invobay 门户的横幅一致，改的时候几处一起改。
 - **画法**在 `tools/offer.js`，`build-home.py` 把它原样内嵌进三个首页。
