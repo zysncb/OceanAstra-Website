@@ -112,7 +112,22 @@
             "From requirement assessment through tenant setup, migration, training and support"
           ]
         }
-      ]
+      ],
+      "offer": {
+        "label": "Early Bird Offer",
+        "pill": "Limited time · {days}",
+        "days": {
+          "one": "# day",
+          "other": "# days"
+        },
+        "hero": {
+          "one": "# gift month",
+          "other": "# gift months"
+        },
+        "sentence": "Subscribe by {date}. The gift starts after your paid years.",
+        "terms": "Offer terms",
+        "termsHref": "https://invobay.com/offer-terms/?ref=oceanastra"
+      }
     },
     "how": {
       "eyebrow": "How we work",
@@ -296,7 +311,20 @@
             "从需求评估到租户搭建、数据迁移、培训与支持"
           ]
         }
-      ]
+      ],
+      "offer": {
+        "label": "电子发票早鸟优惠",
+        "pill": "限时 {days}",
+        "days": {
+          "other": "# 天"
+        },
+        "hero": {
+          "other": "再送 # 个月"
+        },
+        "sentence": "{date}前订阅，付费年数之后赠送。",
+        "terms": "优惠条款",
+        "termsHref": "https://invobay.com/zh/offer-terms/?ref=oceanastra"
+      }
     },
     "how": {
       "eyebrow": "我们怎么做",
@@ -480,7 +508,28 @@
             "من تقييم المتطلبات إلى تهيئة المستأجر وترحيل البيانات والتدريب والدعم"
           ]
         }
-      ]
+      ],
+      "offer": {
+        "label": "عرض الاشتراك المبكر",
+        "pill": "لفترة محدودة · {days}",
+        "days": {
+          "one": "يوم واحد",
+          "two": "يومان",
+          "few": "# أيام",
+          "many": "# يومًا",
+          "other": "# يوم"
+        },
+        "hero": {
+          "one": "شهر واحد مجانًا",
+          "two": "شهران مجانًا",
+          "few": "# أشهر مجانًا",
+          "many": "# شهرًا مجانًا",
+          "other": "# شهر مجانًا"
+        },
+        "sentence": "اشترك قبل {date}، وتبدأ الهدية بعد السنوات المدفوعة.",
+        "terms": "شروط العرض",
+        "termsHref": "https://invobay.com/ar/offer-terms/?ref=oceanastra"
+      }
     },
     "how": {
       "eyebrow": "كيف نعمل",

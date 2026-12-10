@@ -284,6 +284,8 @@ nav a[aria-current],nav a:hover{{color:#F2F2F0}}nav a:hover{{background-image:{W
 .ivw{{display:inline-flex;align-items:center;gap:9px;color:#FFFFFF}}.ivw span{{font-family:Manrope,Archivo,sans-serif;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1}}
 .prod p{{font-size:14.5px;line-height:1.7;color:#C3C9D6}}
 .pbtn{{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:#1F4FD8;color:#FFFFFF;font-size:14px;font-weight:500;transition:background 200ms ease}}.pbtn:hover{{background:#2F66F2}}.pbtn:after{{content:"{fwd}"}}
+.offer{{display:flex;flex-direction:column;align-items:flex-start;gap:10px}}.offer[hidden]{{display:none}}.ofr{{align-self:stretch}}
+.oterms{{font-size:13px;color:#FF9A7A;border-bottom:1px solid rgba(255,154,122,.45);white-space:nowrap}}.oterms:after{{content:" {fwd}"}}.oterms:hover{{color:#FFC2AE}}
 .steps{{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid #262D42}}
 .step{{display:flex;flex-direction:column;gap:14px;padding-block-start:36px;padding-inline-end:32px}}
 .step .n{{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#1F2647;-webkit-text-stroke:1px #5B6CFF}}
@@ -330,6 +332,20 @@ footer{{border-top:1px solid #141A28;padding:80px 0 40px}}
 '''
 
 
+# Card 02's Early Bird Offer: hidden in the page, shown and drawn by tools/offer.js only while Invobay's campaign read
+# gives an open offer period. The words are content/home.json's work.offer; "Offer terms" is a real link, outside the
+# drawing, to the terms on invobay.com in the same language.
+CAMPAIGN = "https://saas.invobay.com/api/portal/v1/campaign"
+OFFER_JS = (ROOT / "tools/offer.js").read_text(encoding="utf-8")
+
+
+def offer(w):
+    words = {k: w[k] for k in ("label", "pill", "days", "hero", "sentence")}
+    return (f'<div class="offer" data-offer-box="" hidden><div class="ofr" data-offer="{a(json.dumps(words, ensure_ascii=False))}" '
+            f'data-src="{a(CAMPAIGN)}"></div><a class="oterms" href="{a(w["termsHref"])}" target="_blank" rel="noopener">'
+            f'{e(w["terms"])}</a></div>')
+
+
 def build(lang):
     t = HOME[lang]
     rtl = lang == "ar"
@@ -365,7 +381,7 @@ def build(lang):
     l2 = ln[1]
     body2 = (points(l2["points"][1:])
              + f'<div class="prod"><span class="ivw" dir="ltr">{invobay_mark(28)}<span>invobay</span></span>'
-             f'<p>{e(l2["points"][0])}</p>'
+             f'<p>{e(l2["points"][0])}</p>' + offer(t["work"]["offer"]) +
              f'<a class="pbtn" href="{a(l2["link"])}" target="_blank" rel="noopener">{e(l2["linkLabel"])}</a></div>')
     l3 = ln[2]
     body3 = (f'<p class="lede">{e(l3["summary"])}</p>' if l3["summary"] else "") + points(l3["points"])
@@ -433,7 +449,8 @@ def build(lang):
 <div class="fb"><span class="l"><span>{e(f["legalLine"])}</span><span>{e(f["licenceLine"])}</span></span><span class="r"><a href="faq/">{e(f["faq"])}</a><a href="privacy/">{e(f["privacy"])}</a><a href="terms/">{e(f["terms"])}</a></span></div>
 </div></footer>
 <script>{HEADER_JS}</script>
-<script>{METEOR_JS}</script>'''
+<script>{METEOR_JS}</script>
+<script>{OFFER_JS}</script>'''
 
     title, desc = a(meta["title"]), a(meta["description"])
     return f'''<!DOCTYPE html>
