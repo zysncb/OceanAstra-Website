@@ -225,6 +225,23 @@ oceanastra.net 讲公司，invobay.com 讲产品，互相引导访客。对外�
 - **上线那天**：五处「开发中、即将上线」一起改为「available now at invobay.com」（已上线，可在 invobay.com 注册），解决方案页的注去掉「开发中」。上线那天另开一个 PR。
 - **重新导出后**：`pair-invobay.py` 跑在 `add-invobay.py` 之后、`prerender.py` 之前，顺序见 `tools/prepare-export.py` 开头。跑两次与跑一次结果相同；`--check` 只报告哪些页面还没改。
 
+### 首页 02 卡的早鸟优惠（2026-12-10）
+
+Invobay 的早鸟优惠在首页 02 卡的 Invobay 块里显示为一张朱红色优惠券（SVG），位于说明文字之后、「访问 invobay.com」按钮之前。
+
+- **何时显示**：页面在浏览器里读 Invobay 的公开活动接口 `GET https://saas.invobay.com/api/portal/v1/campaign`，不带 Cookie 和来源页，最多等 5 秒。只有接口给出一个正在进行的时段时才画；没有时段、读失败或超时，整块不出现，02 卡和没有优惠时一样。时段开始、改动或结束都不用重新发布本站。
+- **一个时段一个优惠**：优惠券只讲当前时段：送几个月（大字）、「现在订阅，立即赠送。」（句子，各时段相同，不带数字，月数只在大字里）、「限时 X 天」（胶囊）。X 按迪拜日期数到当前时段的最后一天，含当天，最后一天是 1。
+- **文案**在 `content/home.json` 各语言的 `work.offer`：
+  - `label`、`pill`；
+  - `days` 与 `hero`：按 CLDR 复数规则分形式，`#` 代表数字；
+  - `sentence`：各时段相同的一句，不带数字；
+  - `terms` 与 `termsHref`：invobay.com 同语言的优惠条款页，带 `?ref=oceanastra`。
+  - 说法与 invobay.com 和 Invobay 门户的横幅一致，改的时候几处一起改。
+- **画法**在 `tools/offer.js`，`build-home.py` 把它原样内嵌进三个首页。
+  - SVG 是 `role="img"`，`<title>` 是整段文字；「优惠条款」是 SVG 外面的真实链接，新标签页打开。
+  - 中文句子两行时在逗号处断开；英文和阿文的末行不留单个词；数字和它后面的词不分在两行。阿文从右到左，渐变镜像。宽度变化时重画。
+- **测试**：`node --test tools/offer.test.mjs`。覆盖各个时段、迪拜日期的边界、阿文的复数形式，以及读不懂的回答；读取不带 Cookie 和来源页、地址里不加任何东西、5 秒放弃、不挡页面；读慢了、失败、被拒或没有时段时 02 卡不变；三个首页原样内嵌 `tools/offer.js`。读取若要加 Cookie 或经过第三方，先改隐私政策。
+
 ### 产品线现状：CarSaas 下线（2026-12-06）
 
 产品负责人 2026-12-06 决定把 CarSaas 从官网撤下。页面正文、FAQ、`llms.txt`、结构化数据、各页的 description 与 `content/` 都不再提它：
