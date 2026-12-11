@@ -31,7 +31,7 @@ test('the first period on its first day, in the three languages', () => {
   });
   assert.deepEqual(pieces(FIRST, '2026-12-15T00:00:00+04:00', 'ar'), {
     lang: 'ar', label: 'عرض الاشتراك المبكر', days: 'لفترة محدودة · 48 يومًا', hero: '12 شهرًا مجانًا',
-    sentence: 'اشترك الآن واحصل عليها.',
+    sentence: 'اشتركوا الآن واحصلوا عليها.',
   });
 });
 
